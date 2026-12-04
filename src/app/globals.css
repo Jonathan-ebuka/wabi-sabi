@@ -202,25 +202,16 @@ html[data-intro] .preloader-bars {
 .intro-char {
   display: inline-block;
   opacity: 0;
-  clip-path: inset(0 0 100% 0);
-  filter: blur(14px);
-  transform: scale(1.08);
-  animation: ink-in 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.45s forwards;
+  animation: intro-fade 1s ease 0.45s forwards;
 }
 
 .intro-char + .intro-char {
-  animation-delay: 0.85s;
+  animation-delay: 0.8s;
 }
 
-@keyframes ink-in {
-  35% {
-    opacity: 1;
-  }
+@keyframes intro-fade {
   to {
     opacity: 1;
-    clip-path: inset(0 0 0 0);
-    filter: blur(0);
-    transform: none;
   }
 }
 
@@ -241,9 +232,6 @@ html[data-intro] .preloader-bars {
 .preloader[data-exit] .intro-char {
   animation: none;
   opacity: 1;
-  clip-path: none;
-  filter: none;
-  transform: none;
 }
 
 .preloader[data-exit] .intro-welcome,
