@@ -3,14 +3,15 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Mark, Wordmark } from "@/components/Logo";
-import { INTRO_STORAGE_KEY } from "@/lib/intro";
 import { getLenis } from "@/lib/smooth-scroll";
 import { restaurant } from "@/lib/restaurant";
 
-/** How long the intro plays before the curtain lifts (matches the CSS timings). */
-const INTRO_MS = 2700;
-/** Time for the curtain to finish lifting. */
-const INTRO_EXIT_MS = 900;
+/** How long the intro plays before it leaves (matches the CSS timings). */
+const INTRO_MS = 2900;
+/** Time for the screen to shrink into the hero card (matches the CSS transition). */
+const MORPH_MS = 1000;
+/** Time for the overlay to fade once it is in place. */
+const FADE_MS = 450;
 /** Minimum time the bars loader stays up, so it reads as intentional rather than a flicker. */
 const MIN_FIRST_LOAD_MS = 1100;
 const MIN_NAVIGATION_MS = 800;
@@ -19,9 +20,11 @@ const MAX_MS = 4000;
 
 /**
  * Full-screen loader.
- * - First visit in a browser session: 侘寂 is inked in at the centre, then the
- *   overlay lifts away to reveal the page. Tap or press a key to skip.
- * - Otherwise (later loads and moving between pages): the animated bars mark.
+ * - Every full page load (first visit or refresh): "Welcome to 侘寂 Wabi Sabi" on
+ *   the hero card's red. On the homepage the screen then shrinks into that card
+ *   and 侘寂 settles into the card's characters; elsewhere it fades. Tap or press
+ *   a key to skip ahead.
+ * - Moving between pages: the animated bars mark.
  * Before JavaScript runs, a CSS fail-safe hides it so the page can never stay covered.
  */
 export function Preloader() {
@@ -35,12 +38,40 @@ export function Preloader() {
   const finishIntro = () => {
     if (!introActive.current) return;
     introActive.current = false;
-    try {
-      sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
-    } catch {}
-    setVisible(false);
-    // Once the curtain has lifted, later loads use the bars loader.
-    setTimeout(() => document.documentElement.removeAttribute("data-intro"), INTRO_EXIT_MS);
+    const el = overlay.current;
+    if (!el) return;
+
+    const card = document.querySelector("[data-intro-target]")?.getBoundingClientRect();
+    const onScreen = card && card.width > 0 && card.bottom > 0 && card.top < window.innerHeight;
+    if (onScreen) {
+      // Shrink the red screen to the card's rectangle...
+      el.setAttribute("data-exit", "morph");
+      const { innerWidth: w, innerHeight: h } = window;
+      el.style.clipPath = `inset(${card.top}px ${w - card.right}px ${h - card.bottom}px ${card.left}px)`;
+      // ...while 侘寂 moves and scales onto the card's own characters.
+      const chars = el.querySelector<HTMLElement>(".intro-chars");
+      const glyphs = document.querySelector("[data-intro-target-text]")?.getBoundingClientRect();
+      if (chars && glyphs) {
+        const from = chars.getBoundingClientRect();
+        const dx = glyphs.left + glyphs.width / 2 - (from.left + from.width / 2);
+        const dy = glyphs.top + glyphs.height / 2 - (from.top + from.height / 2);
+        chars.style.transform = `translate(${dx}px, ${dy}px) scale(${glyphs.height / from.height})`;
+      } else {
+        el.setAttribute("data-exit", "fade");
+      }
+      setTimeout(() => setVisible(false), MORPH_MS);
+    } else {
+      el.setAttribute("data-exit", "fade");
+      setVisible(false);
+    }
+
+    // Afterwards the overlay becomes the plain bars loader for page changes.
+    setTimeout(() => {
+      document.documentElement.removeAttribute("data-intro");
+      el.removeAttribute("data-exit");
+      el.style.clipPath = "";
+      el.querySelector<HTMLElement>(".intro-chars")?.style.removeProperty("transform");
+    }, (onScreen ? MORPH_MS : 0) + FADE_MS + 100);
   };
 
   // Hide once the (new) page is showing and the minimum time has passed.
@@ -97,14 +128,13 @@ export function Preloader() {
 
   return (
     <div ref={overlay} className={`preloader ${visible ? "" : "preloader-hidden"}`} aria-hidden={!visible}>
-      {/* Intro: shown by CSS only when <html data-intro> is set */}
       <div className="intro">
+        <p className="intro-welcome">Welcome to</p>
         <p lang="ja" className="intro-chars font-jp" aria-label={restaurant.nameJapanese}>
           <span className="intro-char">侘</span>
           <span className="intro-char">寂</span>
         </p>
-        <span className="intro-line" aria-hidden="true" />
-        <Wordmark className="intro-word h-3.5 w-auto text-ink md:h-5" />
+        <Wordmark className="intro-word h-4 w-auto md:h-5" />
       </div>
 
       {/* Bars loader */}

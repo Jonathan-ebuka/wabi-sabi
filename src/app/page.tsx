@@ -74,9 +74,10 @@ function Hero() {
         priority
         className="fade-in absolute left-1/2 top-[34vw] z-10 aspect-[4/5] w-[30vw] -translate-x-1/2 md:top-[12.5vw] md:w-[20vw]"
         data-parallax="0.18"
+        data-intro-target
         placeholderClassName="bg-gradient-to-b from-ember to-ember-deep"
         placeholder={
-          <span lang="ja" className="font-jp text-[12vw] leading-none text-cream [writing-mode:vertical-rl] md:text-[7vw]">
+          <span data-intro-target-text lang="ja" className="font-jp text-[12vw] leading-none text-cream [writing-mode:vertical-rl] md:text-[7vw]">
             {restaurant.nameJapanese}
           </span>
         }
