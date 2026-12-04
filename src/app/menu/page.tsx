@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { GiantWord } from "@/components/GiantWord";
 import { DietaryFilters, MenuFilterRoot } from "@/components/MenuFilter";
 import { MenuSectionNav } from "@/components/MenuSectionNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TopBar } from "@/components/TopBar";
-import { type DietaryTag, dietaryLabels, filterTags, formatPrice, menuSections } from "@/lib/menu";
+import { type DietaryTag, type MenuItem, dietaryLabels, filterTags, formatPrice, menuSections } from "@/lib/menu";
 import { restaurant } from "@/lib/restaurant";
 
 export const metadata: Metadata = {
@@ -23,6 +24,25 @@ function Tag({ tag }: { tag: DietaryTag }) {
     >
       {tag}
     </abbr>
+  );
+}
+
+/** The dish's cut-out photo, or an empty plate until one is supplied. */
+function DishPhoto({ item }: { item: MenuItem }) {
+  return (
+    <div className="relative size-16 shrink-0 md:size-24">
+      {item.photo ? (
+        <Image
+          src={item.photo}
+          alt={item.name}
+          fill
+          sizes="96px"
+          className="object-contain drop-shadow-[0_8px_10px_rgb(18_8_9/0.22)]"
+        />
+      ) : (
+        <span aria-hidden="true" className="absolute inset-[12%] rounded-full border border-ink/10 bg-ink/[0.03]" />
+      )}
+    </div>
   );
 }
 
@@ -77,17 +97,27 @@ export default function MenuPage() {
                 </div>
                 <ul className="border-t border-ink/10 md:col-span-8" data-reveal-stagger>
                   {section.items.map((item) => (
-                    <li key={item.name} data-dish data-tags={filterTags(item.tags)} className="border-b border-ink/10 py-6">
-                      <div className="flex items-baseline gap-3">
-                        <h3 className="text-lg font-medium uppercase tracking-wide md:text-xl">{item.name}</h3>
-                        <span aria-hidden="true" className="mb-1 flex-1 border-b border-dotted border-ink/25" />
-                        <p className="font-display text-base font-black tabular-nums md:text-lg">
-                          {formatPrice(item.price)}
-                        </p>
-                      </div>
-                      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
-                        <p className="text-sm tracking-wide text-ink/65">{item.description}</p>
-                        {item.tags?.map((tag) => <Tag key={tag} tag={tag} />)}
+                    <li
+                      key={item.name}
+                      data-dish
+                      data-tags={filterTags(item.tags)}
+                      className="flex items-center gap-4 border-b border-ink/10 py-5 md:gap-8 md:py-6"
+                    >
+                      <DishPhoto item={item} />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-baseline gap-3">
+                          <h3 className="text-[13px] font-semibold uppercase tracking-[0.14em] md:text-base md:tracking-[0.22em]">
+                            {item.name}
+                          </h3>
+                          <span aria-hidden="true" className="mb-1 flex-1 border-b border-dotted border-ink/25" />
+                          <p className="font-display text-base font-black tabular-nums md:text-lg">
+                            {formatPrice(item.price)}
+                          </p>
+                        </div>
+                        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+                          <p className="text-sm tracking-wide text-ink/65">{item.description}</p>
+                          {item.tags?.map((tag) => <Tag key={tag} tag={tag} />)}
+                        </div>
                       </div>
                     </li>
                   ))}
