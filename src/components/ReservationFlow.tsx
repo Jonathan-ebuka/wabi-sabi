@@ -67,6 +67,14 @@ export function ReservationFlow() {
   const [formMessage, setFormMessage] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [done, setDone] = useState<{ reservation: ReservationInput; emailSent: boolean } | null>(null);
+  /** Review step: editing the booking in place, with a copy to restore on cancel. */
+  const [editing, setEditing] = useState(false);
+  const [beforeEdit, setBeforeEdit] = useState<{
+    partySize: number | null;
+    date: string | null;
+    time: string | null;
+    details: typeof emptyDetails;
+  } | null>(null);
 
   const dates = useMemo(() => (isClient ? bookableDates() : []), [isClient]);
   const slots = useMemo(() => (isClient && date ? timeSlots(date) : []), [isClient, date]);
@@ -102,6 +110,31 @@ export function ReservationFlow() {
     }
     setErrors(detailErrors);
     if (Object.keys(detailErrors).length === 0) goTo(4);
+  }
+
+  function startEditing() {
+    setBeforeEdit({ partySize, date, time, details });
+    setErrors({});
+    setFormMessage(null);
+    setEditing(true);
+  }
+
+  function cancelEditing() {
+    if (beforeEdit) {
+      setPartySize(beforeEdit.partySize);
+      setDate(beforeEdit.date);
+      setTime(beforeEdit.time);
+      setDetails(beforeEdit.details);
+    }
+    setErrors({});
+    setEditing(false);
+  }
+
+  function saveEditing(e: React.FormEvent) {
+    e.preventDefault();
+    const all = validateReservation(buildReservation("WS-AAAAA"));
+    setErrors(all);
+    if (Object.keys(all).length === 0) setEditing(false);
   }
 
   async function handleSubmit() {
@@ -152,8 +185,11 @@ export function ReservationFlow() {
             <li key={label}>
               <button
                 type="button"
-                disabled={!reachable || pending}
-                onClick={() => goTo(i as Step)}
+                disabled={!reachable || pending || (editing && i === 4)}
+                onClick={() => {
+                  if (editing) cancelEditing();
+                  goTo(i as Step);
+                }}
                 aria-current={current ? "step" : undefined}
                 className={`w-full text-left transition-opacity disabled:cursor-default ${
                   current ? "text-ember" : reachable ? "text-ink hover:opacity-70" : "text-ink/30"
@@ -361,7 +397,131 @@ export function ReservationFlow() {
           </StepPanel>
         )}
 
-        {step === 4 && partySize && date && time && (
+        {step === 4 && editing && (
+          <StepPanel title="Edit your booking">
+            <form onSubmit={saveEditing} noValidate className="max-w-2xl">
+              <div className="divide-y divide-ink/15 border-y border-ink/15">
+                <EditRow label="Guests" error={errors.partySize}>
+                  <select
+                    name="partySize"
+                    value={partySize ?? ""}
+                    onChange={(e) => setPartySize(Number(e.target.value))}
+                    className={editClass(errors.partySize)}
+                  >
+                    {Array.from({ length: bookingRules.maxPartyOnline }, (_, i) => i + 1).map((n) => (
+                      <option key={n} value={n}>
+                        {n} {n === 1 ? "guest" : "guests"}
+                      </option>
+                    ))}
+                  </select>
+                </EditRow>
+                <EditRow label="Date" error={errors.date}>
+                  <select
+                    name="date"
+                    value={date ?? ""}
+                    onChange={(e) => {
+                      const d = e.target.value;
+                      setDate(d);
+                      // Keep the time if the new day still offers it.
+                      if (time && !timeSlots(d).includes(time)) setTime(null);
+                    }}
+                    className={editClass(errors.date)}
+                  >
+                    {dates
+                      .filter((d) => timeSlots(d).length > 0)
+                      .map((d) => (
+                        <option key={d} value={d}>
+                          {formatDateLong(d)}
+                        </option>
+                      ))}
+                  </select>
+                </EditRow>
+                <EditRow label="Time" error={errors.time}>
+                  <select
+                    name="time"
+                    value={time ?? ""}
+                    onChange={(e) => setTime(e.target.value || null)}
+                    className={editClass(errors.time)}
+                  >
+                    {!time && <option value="">Choose a time</option>}
+                    {slots.map((s) => (
+                      <option key={s} value={s}>
+                        {formatTime(s)}
+                      </option>
+                    ))}
+                  </select>
+                </EditRow>
+                <EditRow label="Name" error={errors.name}>
+                  <input
+                    name="name"
+                    autoComplete="name"
+                    value={details.name}
+                    onChange={(e) => setDetails({ ...details, name: e.target.value })}
+                    className={editClass(errors.name)}
+                  />
+                </EditRow>
+                <EditRow label="Phone" error={errors.phone}>
+                  <input
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    inputMode="tel"
+                    value={details.phone}
+                    onChange={(e) => setDetails({ ...details, phone: e.target.value })}
+                    className={editClass(errors.phone)}
+                  />
+                </EditRow>
+                <EditRow label="Email" error={errors.email}>
+                  <input
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="Optional"
+                    value={details.email}
+                    onChange={(e) => setDetails({ ...details, email: e.target.value })}
+                    className={editClass(errors.email)}
+                  />
+                </EditRow>
+                <EditRow label="Occasion" error={errors.occasion}>
+                  <select
+                    name="occasion"
+                    value={details.occasion}
+                    onChange={(e) => setDetails({ ...details, occasion: e.target.value })}
+                    className={editClass(errors.occasion)}
+                  >
+                    <option value="">None</option>
+                    {occasions.map((o) => (
+                      <option key={o}>{o}</option>
+                    ))}
+                  </select>
+                </EditRow>
+                <EditRow label="Notes" error={errors.notes}>
+                  <textarea
+                    name="notes"
+                    rows={2}
+                    maxLength={bookingRules.maxNotesLength}
+                    placeholder="Optional"
+                    value={details.notes}
+                    onChange={(e) => setDetails({ ...details, notes: e.target.value })}
+                    className={`${editClass(errors.notes)} resize-none`}
+                  />
+                </EditRow>
+              </div>
+              <div className="mt-8 flex items-center justify-center gap-3">
+                <PrimaryButton type="submit">Save changes</PrimaryButton>
+                <button
+                  type="button"
+                  onClick={cancelEditing}
+                  className="shrink-0 rounded-full border border-ink/25 px-5 py-3 text-xs uppercase tracking-[0.12em] transition-colors hover:border-ink"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </StepPanel>
+        )}
+
+        {step === 4 && !editing && partySize && date && time && (
           <StepPanel title="Review & send">
             <SummaryList
               rows={[
@@ -398,7 +558,7 @@ export function ReservationFlow() {
               </PrimaryButton>
               <button
                 type="button"
-                onClick={() => goTo(0)}
+                onClick={startEditing}
                 disabled={pending}
                 className="shrink-0 rounded-full border border-ink/25 px-5 py-3 text-xs uppercase tracking-[0.12em] transition-colors hover:border-ink disabled:opacity-50"
               >
@@ -556,6 +716,28 @@ function Field({
       ) : (
         hint && <span className="mt-2 block text-sm text-ink/50">{hint}</span>
       )}
+    </label>
+  );
+}
+
+const editClass = (error?: string) =>
+  `w-full min-w-0 border-b bg-transparent py-1 text-base outline-none transition-colors focus:border-ember sm:text-lg ${
+    error ? "border-ember" : "border-ink/30"
+  }`;
+
+/** One line of the review list, editable in place. */
+function EditRow({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
+  return (
+    <label className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-4 py-3 sm:grid-cols-[7rem_minmax(0,1fr)]">
+      <span className="eyebrow pt-2.5 text-ink/60">{label}</span>
+      <span className="min-w-0">
+        {children}
+        {error && (
+          <span role="alert" className="mt-1.5 block text-sm text-ember">
+            {error}
+          </span>
+        )}
+      </span>
     </label>
   );
 }
