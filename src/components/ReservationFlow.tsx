@@ -354,7 +354,7 @@ export function ReservationFlow() {
                   />
                 </label>
               </div>
-              <div className="md:col-span-2">
+              <div className="flex justify-center md:col-span-2">
                 <PrimaryButton type="submit">Review booking</PrimaryButton>
               </div>
             </form>
@@ -385,7 +385,7 @@ export function ReservationFlow() {
                 {formMessage}
               </p>
             )}
-            <div className="mt-8 flex items-center gap-3">
+            <div className="mt-8 flex items-center justify-center gap-3">
               <PrimaryButton type="button" onClick={handleSubmit} disabled={pending}>
                 {pending ? (
                   "Sending…"
@@ -412,7 +412,7 @@ export function ReservationFlow() {
           <button
             type="button"
             onClick={() => goTo((step - 1) as Step)}
-            className="eyebrow mt-12 text-ink/60 underline underline-offset-4 hover:text-ink"
+            className="eyebrow mx-auto mt-12 block text-ink/60 underline underline-offset-4 hover:text-ink"
           >
             ← Back
           </button>
@@ -445,7 +445,7 @@ function Confirmation({ reservation, emailSent }: { reservation: ReservationInpu
         </p>
       </div>
 
-      <div className="mt-10 flex flex-wrap gap-4">
+      <div className="mt-10 flex flex-wrap justify-center gap-4">
         <a
           href={whatsappUrl(reservation)}
           target="_blank"

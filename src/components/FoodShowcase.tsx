@@ -13,9 +13,9 @@ export function FoodShowcase({ dishes }: { dishes: Dish[] }) {
 
   return (
     <div className="mt-20 grid items-center gap-12 md:mt-28 md:grid-cols-12 md:gap-6">
-      <div className="order-2 md:order-1 md:col-span-3" aria-live="polite" data-reveal>
+      <div className="order-2 md:order-1 md:col-span-3 md:flex md:flex-col md:items-center md:text-center" aria-live="polite" data-reveal>
         <h3 className="text-2xl font-medium uppercase leading-tight md:text-[1.7rem]">{active.name}</h3>
-        <p className="mt-4 max-w-[12rem] text-sm leading-snug tracking-wide text-cream/80">
+        <p className="mt-4 max-w-[12rem] text-sm md:mx-auto leading-snug tracking-wide text-cream/80">
           {active.notes.join(" / ")}
         </p>
         {/* Desktop: full-menu button sits with the featured dish (phones show it at the end of the section) */}

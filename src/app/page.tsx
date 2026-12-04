@@ -143,7 +143,7 @@ export default function Home() {
             </div>
             <FoodShowcase dishes={featuredDishes} />
             {/* Phones: menu button at the end of the section (desktop shows it beside the featured dish) */}
-            <div className="mt-14 md:hidden">
+            <div className="mt-14 flex justify-center md:hidden">
               <Link href="/menu" className={outlineButton}>
                 View full menu
               </Link>
@@ -191,7 +191,7 @@ export default function Home() {
                   </div>
                 ))}
               </dl>
-              <div className="mt-auto pt-6">
+              <div className="mt-auto flex justify-center pt-6">
                 <OpenStatus tone="dark" />
               </div>
             </article>
@@ -232,7 +232,7 @@ export default function Home() {
                   </dd>
                 </div>
               </dl>
-              <div className="mt-auto flex flex-wrap gap-3 pt-6">
+              <div className="mt-auto flex flex-wrap justify-center gap-3 pt-6">
                 <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className={smallOutlineButton}>
                   Get directions
                 </a>
