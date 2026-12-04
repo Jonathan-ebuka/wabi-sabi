@@ -248,7 +248,7 @@ html[data-intro] .preloader-bars {
 
 /* If JavaScript never runs, don't leave the page covered. */
 .preloader:not([data-ready]) {
-  animation: preloader-failsafe 0.5s ease 4s forwards;
+  animation: preloader-failsafe 0.5s ease 6s forwards;
 }
 
 @keyframes preloader-failsafe {

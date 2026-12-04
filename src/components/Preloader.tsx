@@ -6,8 +6,10 @@ import { Mark, Wordmark } from "@/components/Logo";
 import { getLenis } from "@/lib/smooth-scroll";
 import { restaurant } from "@/lib/restaurant";
 
-/** How long the intro plays before it leaves (matches the CSS timings). */
+/** Fallback length of the intro if its animations can't be observed (matches the CSS timings). */
 const INTRO_MS = 2900;
+/** How long the finished logo stays on screen before the intro leaves. */
+const LOGO_HOLD_MS = 650;
 /** Time for the screen to shrink into the hero card (matches the CSS transition). */
 const MORPH_MS = 1000;
 /** Time for the overlay to fade once it is in place. */
@@ -80,8 +82,24 @@ export function Preloader() {
     if (isFirstLoad.current && document.documentElement.hasAttribute("data-intro")) {
       isFirstLoad.current = false;
       introActive.current = true;
-      const timer = setTimeout(finishIntro, Math.max(0, INTRO_MS - performance.now()));
-      return () => clearTimeout(timer);
+      // Leave only once the logo has fully faded in (its CSS animation may have
+      // started late on a slow load), then let it be seen for a moment.
+      let cancelled = false;
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const logo = overlay.current?.querySelector(".intro-word");
+      const animations = logo?.getAnimations?.() ?? [];
+      const leave = () => {
+        if (!cancelled) timer = setTimeout(finishIntro, LOGO_HOLD_MS);
+      };
+      if (animations.length > 0) {
+        Promise.all(animations.map((a) => a.finished)).then(leave, leave);
+      } else {
+        timer = setTimeout(finishIntro, Math.max(0, INTRO_MS - performance.now()));
+      }
+      return () => {
+        cancelled = true;
+        clearTimeout(timer);
+      };
     }
     const min = isFirstLoad.current ? MIN_FIRST_LOAD_MS : MIN_NAVIGATION_MS;
     isFirstLoad.current = false;
