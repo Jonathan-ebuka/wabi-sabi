@@ -144,7 +144,7 @@ export default function Home() {
         </section>
 
         {/* Mantra */}
-        <section id="about" className="overflow-hidden bg-ember px-5 py-24 md:px-16 md:py-36">
+        <section id="about" className="overflow-hidden bg-ember px-5 py-16 md:px-16 md:py-24">
           <Mantra />
         </section>
 
