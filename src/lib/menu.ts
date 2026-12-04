@@ -62,11 +62,8 @@ export type MenuSection = {
 
 /**
  * SAMPLE MENU — every dish and price below is a placeholder to show the layout.
- * Replace with Wabi Sabi's real menu, then set `isSampleMenu` to false to
- * remove the "sample menu" notice from the page.
+ * Replace with Wabi Sabi's real menu before launch.
  */
-export const isSampleMenu = true;
-
 export const menuSections: MenuSection[] = [
   {
     id: "small-plates",

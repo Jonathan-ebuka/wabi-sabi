@@ -19,8 +19,37 @@
   --font-jp: var(--font-shippori);
 }
 
+/* No visible scrollbars, on any screen size (scrolling itself still works). */
 html {
-  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Lenis smooth scrolling (from lenis/dist/lenis.css) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
 }
 
 body {
@@ -68,11 +97,20 @@ body {
   animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@keyframes fade-in {
+  from {
+    opacity: 0;
   }
-  .rise {
+}
+
+/* Opacity-only entrance, for elements whose movement is driven by scroll. */
+.fade-in {
+  animation: fade-in 1.2s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .fade-in {
     animation: none;
   }
 }

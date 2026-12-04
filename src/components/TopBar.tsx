@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/Logo";
 
-const linkClass =
-  "whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] text-ember underline-offset-4 hover:underline md:text-sm";
+const linkBase =
+  "whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] underline-offset-4 hover:underline md:text-sm";
 
 /**
  * Top navigation.
@@ -13,15 +13,19 @@ const linkClass =
 export function TopBar({
   right,
   hideAboutOnMobile = false,
+  tone = "light",
 }: {
   right?: React.ReactNode;
   /** Hide the About link on phones (used on the reservation page, where Call takes its place). */
   hideAboutOnMobile?: boolean;
+  /** "dark" for use on a dark background (cream logo and links). */
+  tone?: "light" | "dark";
 }) {
+  const linkClass = `${linkBase} ${tone === "dark" ? "text-cream" : "text-ember"}`;
   return (
     <div className="relative z-20 flex items-center gap-6 px-5 pt-6 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 md:px-16 md:pt-8">
       {/* Phones: logo top-left. Larger screens: centred. */}
-      <Link href="/" aria-label="Wabi Sabi home" className="text-ink md:order-2">
+      <Link href="/" aria-label="Wabi Sabi home" className={`${tone === "dark" ? "text-cream" : "text-ink"} md:order-2`}>
         <Wordmark className="h-3.5 w-auto md:h-6" />
       </Link>
       {/* Phones: About top-right. Larger screens: About and Menu on the left. */}

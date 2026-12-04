@@ -20,7 +20,7 @@ npm run lint
 | Path | What |
 | --- | --- |
 | `src/lib/restaurant.ts` | Restaurant details: name, address, phone, Instagram, hours, taglines. |
-| `src/lib/menu.ts` | **Placeholder** dishes: `featuredDishes` (homepage showcase) and `menuSections` (the `/menu` page). Replace with the real menu and set `isSampleMenu = false` to remove the "sample menu" notice. |
+| `src/lib/menu.ts` | **Placeholder** dishes: `featuredDishes` (homepage showcase) and `menuSections` (the `/menu` page). Replace with the real menu before launch. |
 | `src/lib/media.ts` | Hero photo slots. Put photos in `public/images/` and set each `src`. |
 | `src/lib/reservations.ts` | Booking rules (party size, 2-month window, 30-min slots, 1-hour lead time), validation, WhatsApp message. |
 | `src/app/reserve/` | The `/reserve` page and the server action that emails each request. |

@@ -65,6 +65,7 @@ function Hero() {
         sizes="96px"
         priority
         className="absolute left-16 top-[14vw] z-10 hidden size-[6.5vw] md:block"
+        data-parallax="0.6"
         placeholderClassName="bg-gradient-to-br from-coral to-ember-deep"
         placeholder={<span className="font-jp text-2xl text-cream/90">侘</span>}
       />
@@ -74,7 +75,8 @@ function Hero() {
         photo={heroPhotos.portrait}
         sizes="(max-width: 768px) 40vw, 20vw"
         priority
-        className="rise absolute left-1/2 top-[34vw] z-10 aspect-[4/5] w-[30vw] -translate-x-1/2 md:top-[12.5vw] md:w-[20vw]"
+        className="fade-in absolute left-1/2 top-[34vw] z-10 aspect-[4/5] w-[30vw] -translate-x-1/2 md:top-[12.5vw] md:w-[20vw]"
+        data-parallax="0.18"
         placeholderClassName="bg-gradient-to-b from-ember to-ember-deep"
         placeholder={
           <span lang="ja" className="font-jp text-[12vw] leading-none text-cream [writing-mode:vertical-rl] md:text-[7vw]">
@@ -88,6 +90,7 @@ function Hero() {
         photo={heroPhotos.detail}
         sizes="96px"
         className="absolute right-16 top-[17.5vw] z-10 hidden size-[6.5vw] md:block"
+        data-parallax="1"
         placeholderClassName="bg-gradient-to-tr from-coral via-[#f08a6a] to-coral"
       />
 
@@ -130,7 +133,7 @@ export default function Home() {
         {/* First, the food */}
         <section id="menu" className="bg-ink px-5 pb-28 pt-20 md:px-16 md:pb-36 md:pt-28">
           <div className="mx-auto max-w-7xl">
-            <div className="md:ml-[25%]">
+            <div className="md:ml-[25%]" data-reveal>
               <h2 className="font-display text-4xl font-black uppercase leading-none md:text-6xl">
                 First, the food
               </h2>
@@ -149,14 +152,14 @@ export default function Home() {
         </section>
 
         {/* Mantra */}
-        <section id="about" className="bg-ember px-5 py-24 md:px-16 md:py-36">
+        <section id="about" className="overflow-hidden bg-ember px-5 py-24 md:px-16 md:py-36">
           <div className="mx-auto max-w-7xl">
-            <p className="eyebrow text-cream/70">
+            <p className="eyebrow text-cream/70" data-reveal>
               <span lang="ja" className="font-jp normal-case tracking-normal">{restaurant.nameJapanese}</span> · The beauty of imperfection
             </p>
-            <ol className="mt-12 space-y-4 md:space-y-6">
-              {restaurant.mantra.map((line) => (
-                <li key={line} className="font-display text-3xl font-black uppercase leading-[1.05] md:text-6xl">
+            <ol className="mt-12 space-y-4 md:space-y-6" data-reveal-stagger>
+              {restaurant.mantra.map((line, i) => (
+                <li key={line} data-drift={i % 2 ? "-6" : "6"} className="font-display text-3xl font-black uppercase leading-[1.05] md:text-6xl">
                   {line}
                 </li>
               ))}
@@ -167,7 +170,7 @@ export default function Home() {
         {/* Hours */}
         {/* Opening hours + Visit: two cards, side by side on larger screens */}
         <section className="bg-cream px-5 py-20 md:px-16 md:py-28">
-          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2 md:gap-8">
+          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2 md:gap-8" data-reveal-stagger>
             <article id="hours" className={card}>
               <div className="flex items-start justify-between gap-4">
                 <div>

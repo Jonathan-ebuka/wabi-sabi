@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Shippori_Mincho, Unbounded } from "next/font/google";
 import { BottomNav } from "@/components/BottomNav";
+import { Motion } from "@/components/Motion";
 import { Preloader } from "@/components/Preloader";
 import { introScript } from "@/lib/intro";
 import { restaurant } from "@/lib/restaurant";
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col font-sans">
         {children}
         <BottomNav />
+        <Motion />
         <Preloader />
       </body>
     </html>

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Photo } from "@/lib/media";
 
-type Props = {
+type Props = Omit<React.HTMLAttributes<HTMLDivElement>, "placeholder"> & {
   photo: Photo;
   sizes: string;
   className?: string;
@@ -19,9 +19,10 @@ export function PhotoFrame({
   priority,
   placeholder,
   placeholderClassName = "bg-ember",
+  ...rest
 }: Props) {
   return (
-    <div className={`overflow-hidden ${className}`}>
+    <div {...rest} className={`overflow-hidden ${className}`}>
       {photo.src ? (
         <Image src={photo.src} alt={photo.alt} fill sizes={sizes} priority={priority} className="object-cover" />
       ) : (

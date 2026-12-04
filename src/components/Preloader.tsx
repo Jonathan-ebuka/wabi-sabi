@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Mark, Wordmark } from "@/components/Logo";
 import { INTRO_STORAGE_KEY } from "@/lib/intro";
+import { getLenis } from "@/lib/smooth-scroll";
 import { restaurant } from "@/lib/restaurant";
 
 /** How long the intro plays before the curtain lifts (matches the CSS timings). */
@@ -57,6 +58,13 @@ export function Preloader() {
     const timer = setTimeout(() => setVisible(false), wait);
     return () => clearTimeout(timer);
   }, [pathname]);
+
+  // Don't let the page scroll underneath the overlay.
+  useEffect(() => {
+    const lenis = getLenis();
+    if (visible) lenis?.stop();
+    else lenis?.start();
+  }, [visible]);
 
   // Show when the visitor follows a link to another page on this site; let them skip the intro.
   useEffect(() => {
