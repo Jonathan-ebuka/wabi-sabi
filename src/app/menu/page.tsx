@@ -29,12 +29,7 @@ export default function MenuPage() {
     <>
       <header className="overflow-hidden bg-ink text-coral">
         <TopBar tone="dark" />
-        <div className="eyebrow mt-[18vw] flex justify-between px-5 md:mt-[10vw] md:px-16">
-          <span>First, the food</span>
-          <span className="hidden md:inline">A changing selection</span>
-          <span>{restaurant.address.city}</span>
-        </div>
-        <h1 className="mt-1 md:mt-2">
+        <h1 className="mt-[calc(18vw+20.5px)] md:mt-[calc(10vw+24.5px)]">
           <span className="sr-only">Menu</span>
           <GiantWord word="MENU" fillClassName="fill-cream" />
         </h1>

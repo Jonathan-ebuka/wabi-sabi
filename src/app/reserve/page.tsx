@@ -30,8 +30,7 @@ export default function ReservePage() {
 
       <main className="mx-auto grid w-full max-w-7xl flex-1 gap-12 px-5 pb-36 pt-14 md:pb-20 md:px-16 md:pt-20 grid-cols-1 lg:grid-cols-12">
         <aside className="min-w-0 lg:col-span-4" data-reveal>
-          <p className="eyebrow text-ember">Reservations</p>
-          <h1 className="mt-5 font-display text-5xl font-black uppercase leading-[0.95] md:text-7xl lg:text-5xl xl:text-6xl">
+          <h1 className="font-display text-5xl font-black uppercase leading-[0.95] md:text-7xl lg:text-5xl xl:text-6xl">
             Reserve a table
           </h1>
           <p className="mt-6 max-w-sm leading-relaxed text-ink/70">{restaurant.tagline}</p>

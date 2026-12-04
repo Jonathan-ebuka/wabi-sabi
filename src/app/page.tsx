@@ -52,8 +52,6 @@ const card =
 const smallOutlineButton =
   "inline-flex items-center justify-center rounded-full border border-cream/40 px-5 py-2.5 text-xs uppercase tracking-[0.12em] transition-colors hover:border-cream hover:bg-cream hover:text-ink";
 
-const heroLabels = ["Bold flavors", "Cozy evenings", "Victoria Island", "Lagos"];
-
 function Hero() {
   return (
     <header className="relative overflow-hidden bg-cream text-ember">
@@ -94,22 +92,8 @@ function Hero() {
         placeholderClassName="bg-gradient-to-tr from-coral via-[#f08a6a] to-coral"
       />
 
-      {/* Label row */}
-      <ul className="eyebrow relative z-0 mt-[calc(40vw+2.5rem)] text-[10px]! md:text-[0.6875rem]! flex justify-between px-5 md:mt-[calc(19.5vw+3.5rem)] md:px-16">
-        {heroLabels.map((label, i) => (
-          <li
-            key={label}
-            className={`${i < 2 ? "hidden md:block" : ""} ${i === 1 ? "md:mr-auto md:ml-[12vw]" : ""} ${
-              i === 2 ? "md:mr-[8vw]" : ""
-            }`}
-          >
-            {label}
-          </li>
-        ))}
-      </ul>
-
       {/* Giant word: its foot is cut off where the dark section begins */}
-      <h1 className="relative z-0 mt-1 md:mt-2">
+      <h1 className="relative z-0 mt-[calc(40vw+2.5rem+19px)] md:mt-[calc(19.5vw+3.5rem+24.5px)]">
         <span className="sr-only">
           {restaurant.name} ({restaurant.nameJapanese})
         </span>
@@ -154,10 +138,7 @@ export default function Home() {
         {/* Mantra */}
         <section id="about" className="overflow-hidden bg-ember px-5 py-24 md:px-16 md:py-36">
           <div className="mx-auto max-w-7xl">
-            <p className="eyebrow text-cream/70" data-reveal>
-              <span lang="ja" className="font-jp normal-case tracking-normal">{restaurant.nameJapanese}</span> · The beauty of imperfection
-            </p>
-            <ol className="mt-12 space-y-4 md:space-y-6" data-reveal-stagger>
+            <ol className="space-y-4 md:space-y-6" data-reveal-stagger>
               {restaurant.mantra.map((line, i) => (
                 <li key={line} data-drift={i % 2 ? "-6" : "6"} className="font-display text-3xl font-black uppercase leading-[1.05] md:text-6xl">
                   {line}
@@ -174,8 +155,7 @@ export default function Home() {
             <article id="hours" className={card}>
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="eyebrow text-coral">Opening hours</p>
-                  <h2 className="mt-3 font-display text-2xl font-black uppercase leading-none md:text-3xl">
+                  <h2 className="font-display text-2xl font-black uppercase leading-none md:text-3xl">
                     Open every day
                   </h2>
                 </div>
@@ -197,8 +177,7 @@ export default function Home() {
             </article>
 
             <article id="visit" className={card}>
-              <p className="eyebrow text-coral">Visit &amp; reservations</p>
-              <h2 className="mt-3 font-display text-2xl font-black uppercase leading-none md:text-3xl">Find us</h2>
+              <h2 className="font-display text-2xl font-black uppercase leading-none md:text-3xl">Find us</h2>
               <dl className="mt-7 divide-y divide-cream/10 border-y border-cream/10">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-4">
                   <dt className="text-sm font-medium uppercase tracking-wide">Address</dt>
