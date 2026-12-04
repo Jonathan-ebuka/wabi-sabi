@@ -116,11 +116,11 @@ export default function Home() {
         {/* First, the food */}
         <section id="menu" className="overflow-x-clip bg-ink px-5 pb-28 pt-20 md:px-16 md:pb-36 md:pt-28">
           <div className="mx-auto max-w-7xl">
-            <div className="md:ml-[25%]" data-reveal>
+            <div className="text-center" data-reveal>
               <h2 className="font-display text-4xl font-black uppercase leading-none md:text-6xl">
                 First, the food
               </h2>
-              <p className="mt-6 max-w-[17rem] text-sm leading-snug tracking-wide text-cream/80">
+              <p className="mx-auto mt-6 max-w-[17rem] text-sm leading-snug tracking-wide text-cream/80">
                 {restaurant.tagline}
               </p>
             </div>
@@ -137,7 +137,7 @@ export default function Home() {
         {/* Mantra */}
         <section id="about" className="overflow-hidden bg-ember px-5 py-24 md:px-16 md:py-36">
           <div className="mx-auto max-w-7xl">
-            <ol className="space-y-4 md:space-y-6" data-reveal-stagger>
+            <ol className="space-y-4 text-center md:space-y-6" data-reveal-stagger>
               {restaurant.mantra.map((line, i) => (
                 <li key={line} data-drift={i % 2 ? "-6" : "6"} className="font-display text-3xl font-black uppercase leading-[1.05] md:text-6xl">
                   {line}
@@ -176,7 +176,7 @@ export default function Home() {
             </article>
 
             <article id="visit" className={card}>
-              <h2 className="font-display text-2xl font-black uppercase leading-none md:text-3xl">Find us</h2>
+              <h2 className="text-center font-display text-2xl font-black uppercase leading-none md:text-3xl">Find us</h2>
               <dl className="mt-7 divide-y divide-cream/10 border-y border-cream/10">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-4">
                   <dt className="text-sm font-medium uppercase tracking-wide">Address</dt>
@@ -214,12 +214,6 @@ export default function Home() {
                 <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className={smallOutlineButton}>
                   Get directions
                 </a>
-                <Link
-                  href="/reserve"
-                  className="inline-flex items-center justify-center rounded-full bg-ember px-5 py-2.5 text-xs uppercase tracking-[0.12em] transition-opacity hover:opacity-85"
-                >
-                  Book online
-                </Link>
               </div>
             </article>
           </div>
