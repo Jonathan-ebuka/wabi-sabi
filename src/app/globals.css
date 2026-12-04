@@ -115,6 +115,24 @@ body {
   }
 }
 
+/* ---- Hero ink spread ------------------------------------------------------
+   Soft-edged blobs of ink grow from the foot of WABI. --spread (0% to 125%) is
+   driven by scroll; with reduced motion it stays at 0 and nothing shows. */
+
+.ink-spread {
+  --spread: 0%;
+  -webkit-mask-image:
+    radial-gradient(circle at 50% 100%, #000 calc(var(--spread) - 14%), transparent var(--spread)),
+    radial-gradient(circle at 14% 100%, #000 calc(var(--spread) * 0.82 - 12%), transparent calc(var(--spread) * 0.82)),
+    radial-gradient(circle at 86% 100%, #000 calc(var(--spread) * 0.88 - 12%), transparent calc(var(--spread) * 0.88)),
+    radial-gradient(circle at 32% 108%, #000 calc(var(--spread) * 0.95 - 10%), transparent calc(var(--spread) * 0.95));
+  mask-image:
+    radial-gradient(circle at 50% 100%, #000 calc(var(--spread) - 14%), transparent var(--spread)),
+    radial-gradient(circle at 14% 100%, #000 calc(var(--spread) * 0.82 - 12%), transparent calc(var(--spread) * 0.82)),
+    radial-gradient(circle at 86% 100%, #000 calc(var(--spread) * 0.88 - 12%), transparent calc(var(--spread) * 0.88)),
+    radial-gradient(circle at 32% 108%, #000 calc(var(--spread) * 0.95 - 10%), transparent calc(var(--spread) * 0.95));
+}
+
 /* ---- Preloader ------------------------------------------------------------ */
 
 .preloader {

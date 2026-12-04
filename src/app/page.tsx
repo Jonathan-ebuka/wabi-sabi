@@ -53,7 +53,9 @@ const smallOutlineButton =
 
 function Hero() {
   return (
-    <header className="relative overflow-hidden bg-cream text-ember">
+    <header className="relative isolate overflow-hidden bg-cream text-ember">
+      {/* Ink from WABI spreads over the cream as you scroll into the dark section below */}
+      <div aria-hidden="true" data-ink-spread className="ink-spread pointer-events-none absolute inset-0 -z-10 bg-ink" />
       <TopBar />
 
       {/* Left photo square */}

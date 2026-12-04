@@ -20,6 +20,7 @@ ScrollTrigger.config({ ignoreMobileResize: true });
  *   data-parallax="0.2"         drifts upward at that fraction of its height while scrolling
  *   data-scroll-rotate="40"     rotates by that many degrees across its time on screen
  *   data-drift="6"              slides sideways by that % of its width across its time on screen
+ *   data-ink-spread             (hero) ink grows over the section as it scrolls away
  *
  * Everything is skipped for visitors who prefer reduced motion.
  */
@@ -94,6 +95,19 @@ export function Motion() {
             xPercent: distance / 2,
             ease: "none",
             scrollTrigger: { trigger: el, start: "clamp(top bottom)", end: "clamp(bottom top)", scrub: true },
+          },
+        );
+      });
+
+      // Hero: ink spreads from WABI over the cream, finishing as the dark section takes over.
+      gsap.utils.toArray<HTMLElement>("[data-ink-spread]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { "--spread": "0%" },
+          {
+            "--spread": "125%",
+            ease: "power1.in",
+            scrollTrigger: { trigger: el.parentElement, start: "top top", end: "bottom 5%", scrub: 0.6 },
           },
         );
       });
