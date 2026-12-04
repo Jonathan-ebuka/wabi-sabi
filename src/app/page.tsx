@@ -53,7 +53,7 @@ function Hero() {
         photo={heroPhotos.small}
         sizes="96px"
         priority
-        className="absolute left-16 top-[9vw] z-10 hidden size-[6.5vw] md:block"
+        className="absolute left-16 top-[14vw] z-10 hidden size-[6.5vw] md:block"
         placeholderClassName="bg-gradient-to-br from-coral to-ember-deep"
         placeholder={<span className="font-jp text-2xl text-cream/90">侘</span>}
       />
@@ -63,7 +63,7 @@ function Hero() {
         photo={heroPhotos.portrait}
         sizes="(max-width: 768px) 40vw, 20vw"
         priority
-        className="rise absolute left-1/2 top-[26vw] z-10 aspect-[4/5] w-[30vw] -translate-x-1/2 md:top-[7.5vw] md:w-[20vw]"
+        className="rise absolute left-1/2 top-[34vw] z-10 aspect-[4/5] w-[30vw] -translate-x-1/2 md:top-[12.5vw] md:w-[20vw]"
         placeholderClassName="bg-gradient-to-b from-ember to-ember-deep"
         placeholder={
           <span lang="ja" className="font-jp text-[12vw] leading-none text-cream [writing-mode:vertical-rl] md:text-[7vw]">
@@ -76,12 +76,12 @@ function Hero() {
       <PhotoFrame
         photo={heroPhotos.detail}
         sizes="96px"
-        className="absolute right-16 top-[12.5vw] z-10 hidden size-[6.5vw] md:block"
+        className="absolute right-16 top-[17.5vw] z-10 hidden size-[6.5vw] md:block"
         placeholderClassName="bg-gradient-to-tr from-coral via-[#f08a6a] to-coral"
       />
 
       {/* Label row */}
-      <ul className="eyebrow relative z-0 mt-[calc(32vw+2.5rem)] text-[10px]! md:text-[0.6875rem]! flex justify-between px-5 md:mt-[calc(14.5vw+3.5rem)] md:px-16">
+      <ul className="eyebrow relative z-0 mt-[calc(40vw+2.5rem)] text-[10px]! md:text-[0.6875rem]! flex justify-between px-5 md:mt-[calc(19.5vw+3.5rem)] md:px-16">
         {heroLabels.map((label, i) => (
           <li
             key={label}
@@ -151,25 +151,30 @@ export default function Home() {
         </section>
 
         {/* Hours */}
-        <section id="hours" className="bg-cream px-5 py-24 text-ink md:px-16 md:py-32">
-          <div className="mx-auto grid max-w-7xl gap-14 md:grid-cols-12">
-            <div className="md:col-span-5">
-              <p className="eyebrow text-ember">Hours</p>
-              <h2 className="mt-6 font-display text-4xl font-black uppercase leading-none md:text-5xl">
-                Open every day
-              </h2>
-              <div className="mt-8">
-                <OpenStatus />
+        <section id="hours" className="bg-cream px-5 py-20 md:px-16 md:py-28">
+          <div className="mx-auto w-full max-w-md bg-ink p-7 text-cream shadow-[0_24px_60px_rgb(18_8_9/0.18)] md:p-9">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="eyebrow text-coral">Opening hours</p>
+                <h2 className="mt-3 font-display text-2xl font-black uppercase leading-none md:text-3xl">
+                  Open every day
+                </h2>
               </div>
+              <span lang="ja" aria-hidden="true" className="font-jp text-2xl text-ember">
+                {restaurant.nameJapanese}
+              </span>
             </div>
-            <dl className="divide-y divide-ink/15 border-y border-ink/15 md:col-span-6 md:col-start-7">
+            <dl className="mt-7 divide-y divide-cream/10 border-y border-cream/10">
               {hours.map((rule) => (
-                <div key={rule.label} className="flex flex-wrap items-baseline justify-between gap-4 py-7">
-                  <dt className="text-lg font-medium uppercase tracking-wide">{rule.label}</dt>
-                  <dd className="text-ink/70">{rule.description}</dd>
+                <div key={rule.label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-4">
+                  <dt className="text-sm font-medium uppercase tracking-wide">{rule.label}</dt>
+                  <dd className="text-sm text-cream/70">{rule.description}</dd>
                 </div>
               ))}
             </dl>
+            <div className="mt-6">
+              <OpenStatus tone="dark" />
+            </div>
           </div>
         </section>
 
