@@ -11,9 +11,9 @@ const link = "transition-colors hover:text-cream";
  */
 export function SiteFooter() {
   return (
-    <footer className="bg-ink px-5 pb-28 pt-8 text-xs text-cream/60 md:px-16 md:py-6">
+    <footer className="bg-ink px-5 pb-28 pt-8 text-xs text-cream/60 md:px-16 md:py-12 md:text-sm">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 text-center md:flex-row md:justify-between md:text-left">
-        <Wordmark className="h-3 w-auto text-cream" />
+        <Wordmark className="h-3 w-auto text-cream md:h-5" />
         <p>
           <span className="block md:inline">
             {address.line1}, {address.locality}

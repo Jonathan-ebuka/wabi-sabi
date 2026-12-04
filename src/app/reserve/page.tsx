@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ReservationFlow } from "@/components/ReservationFlow";
 import { PhoneIcon } from "@/components/Icons";
+import { ScrollTopBar } from "@/components/ScrollTopBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TopBar } from "@/components/TopBar";
 import { hours, restaurant } from "@/lib/restaurant";
@@ -27,6 +28,22 @@ export default function ReservePage() {
             </a>
           }
         />
+        {/* Floats in while scrolling down, fades away when scrolling stops or goes up */}
+        <ScrollTopBar>
+          <TopBar
+            hideAboutOnMobile
+            right={
+              <a
+                href={`tel:${restaurant.phone.tel}`}
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-ember px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-ember transition-colors hover:bg-ember hover:text-cream md:text-xs"
+              >
+                <PhoneIcon className="size-3.5" />
+                <span className="md:hidden">Call</span>
+                <span className="hidden md:inline">Call {restaurant.phone.display}</span>
+              </a>
+            }
+          />
+        </ScrollTopBar>
       </header>
 
       <main className="mx-auto grid w-full max-w-7xl flex-1 gap-12 px-5 pb-16 pt-14 md:pb-20 md:px-16 md:pt-20 grid-cols-1 lg:grid-cols-12">

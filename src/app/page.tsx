@@ -3,6 +3,7 @@ import { FoodShowcase } from "@/components/FoodShowcase";
 import { OpenStatus } from "@/components/OpenStatus";
 import { PhotoFrame } from "@/components/PhotoFrame";
 import { RotatingWords } from "@/components/RotatingWords";
+import { ScrollTopBar } from "@/components/ScrollTopBar";
 import { GiantWord } from "@/components/GiantWord";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TopBar } from "@/components/TopBar";
@@ -59,6 +60,10 @@ function Hero() {
   return (
     <header className="relative overflow-hidden bg-cream text-ember">
       <TopBar />
+      {/* Floats in while scrolling down, fades away when scrolling stops or goes up */}
+      <ScrollTopBar>
+        <TopBar />
+      </ScrollTopBar>
 
       {/* Center portrait, overlapping the giant word */}
       <PhotoFrame
