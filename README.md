@@ -2,7 +2,7 @@
 
 Website for **Wabi Sabi**, a restaurant in the Lower Lobby of The Federal Palace Hotel, Victoria Island, Lagos.
 
-> Seven days of bold flavors and cozy evenings. Come hungry.
+> Seven days of bold flavors and cozy evenings.
 
 Built with Next.js (App Router), TypeScript and Tailwind CSS.
 

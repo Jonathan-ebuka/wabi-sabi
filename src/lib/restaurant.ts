@@ -20,7 +20,7 @@ export const restaurant = {
   /** International format without "+", as wa.me expects. */
   whatsapp: "2347071313131",
   timeZone: "Africa/Lagos",
-  tagline: "Seven days of bold flavors and cozy evenings. Come hungry.",
+  tagline: "Seven days of bold flavors and cozy evenings.",
   mantra: [
     "Nothing here is perfect.",
     "Something here is extraordinary.",

@@ -93,10 +93,9 @@ export default function MenuPage() {
           </div>
 
           <div className="mt-20 text-center" data-reveal>
-            <p className="font-display text-3xl font-black uppercase md:text-5xl">Come hungry.</p>
             <Link
               href="/reserve"
-              className="mt-8 inline-block rounded-full bg-ember px-8 py-4 text-sm uppercase tracking-[0.12em] text-cream transition-opacity hover:opacity-85"
+              className="inline-block rounded-full bg-ember px-8 py-4 text-sm uppercase tracking-[0.12em] text-cream transition-opacity hover:opacity-85"
             >
               Reserve a table
             </Link>
