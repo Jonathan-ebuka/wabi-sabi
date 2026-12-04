@@ -124,3 +124,10 @@ export const menuSections: MenuSection[] = [
 
 const naira = new Intl.NumberFormat("en-NG", { maximumFractionDigits: 0 });
 export const formatPrice = (price: number) => `₦${naira.format(price)}`;
+
+/** Tags a dish counts as for filtering: vegan dishes are vegetarian too. */
+export function filterTags(tags: DietaryTag[] = []): string {
+  const all = new Set<string>(tags);
+  if (all.has("VG")) all.add("V");
+  return [...all].join(" ");
+}

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GiantWord } from "@/components/GiantWord";
+import { DietaryFilters, MenuFilterRoot } from "@/components/MenuFilter";
 import { MenuSectionNav } from "@/components/MenuSectionNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TopBar } from "@/components/TopBar";
-import { type DietaryTag, dietaryLabels, formatPrice, menuSections } from "@/lib/menu";
+import { type DietaryTag, dietaryLabels, filterTags, formatPrice, menuSections } from "@/lib/menu";
 import { restaurant } from "@/lib/restaurant";
 
 export const metadata: Metadata = {
@@ -37,10 +38,21 @@ export default function MenuPage() {
       </header>
 
       <main className="flex-1 bg-cream text-ink">
+        <MenuFilterRoot>
         {/* Category jump links: the current section is highlighted and slides to the front */}
-        <MenuSectionNav sections={menuSections.map(({ id, title }) => ({ id, title }))} />
+        <MenuSectionNav
+          sections={menuSections.map(({ id, title, items }) => ({
+            id,
+            title,
+            tags: filterTags(items.flatMap((item) => item.tags ?? [])),
+          }))}
+        />
 
-        <div className="mx-auto max-w-7xl px-5 pb-20 pt-16 md:px-16 md:pb-24 md:pt-24">
+        <div className="mx-auto max-w-7xl px-5 pb-20 pt-10 md:px-16 md:pb-24 md:pt-14">
+          {/* Dietary filters (they also explain the tags on each dish) */}
+          <div className="mb-14 md:mb-20">
+            <DietaryFilters />
+          </div>
 
           <div className="space-y-20 md:space-y-28">
             {menuSections.map((section) => (
@@ -48,6 +60,8 @@ export default function MenuPage() {
                 key={section.id}
                 id={section.id}
                 aria-labelledby={`${section.id}-title`}
+                data-menu-section
+                data-tags={filterTags(section.items.flatMap((item) => item.tags ?? []))}
                 className="scroll-mt-24 grid gap-8 md:grid-cols-12"
               >
                 <div className="md:col-span-4" data-reveal>
@@ -61,9 +75,9 @@ export default function MenuPage() {
                     {section.note && <p className="mt-3 text-sm text-ink/60">{section.note}</p>}
                   </div>
                 </div>
-                <ul className="divide-y divide-ink/10 border-y border-ink/10 md:col-span-8" data-reveal-stagger>
+                <ul className="border-t border-ink/10 md:col-span-8" data-reveal-stagger>
                   {section.items.map((item) => (
-                    <li key={item.name} className="py-6">
+                    <li key={item.name} data-dish data-tags={filterTags(item.tags)} className="border-b border-ink/10 py-6">
                       <div className="flex items-baseline gap-3">
                         <h3 className="text-lg font-medium uppercase tracking-wide md:text-xl">{item.name}</h3>
                         <span aria-hidden="true" className="mb-1 flex-1 border-b border-dotted border-ink/25" />
@@ -82,16 +96,9 @@ export default function MenuPage() {
             ))}
           </div>
 
-          <div data-reveal className="mt-20 flex flex-col gap-6 border-t border-ink/10 pt-10 text-sm text-ink/60 md:flex-row md:items-center md:justify-between">
-            <ul className="flex flex-wrap gap-x-5 gap-y-2">
-              {(Object.keys(dietaryLabels) as DietaryTag[]).map((tag) => (
-                <li key={tag} className="flex items-center gap-2">
-                  <Tag tag={tag} /> {dietaryLabels[tag]}
-                </li>
-              ))}
-            </ul>
-            <p>Tell us about any allergies when you book or order.</p>
-          </div>
+          <p data-reveal className="mt-20 border-t border-ink/10 pt-10 text-center text-sm text-ink/60">
+            Tell us about any allergies when you book or order.
+          </p>
 
           {/* Desktop only: phones already have Reserve in the bottom navigation */}
           <div className="mt-20 hidden text-center md:block" data-reveal>
@@ -103,6 +110,7 @@ export default function MenuPage() {
             </Link>
           </div>
         </div>
+        </MenuFilterRoot>
       </main>
 
       <SiteFooter />

@@ -115,6 +115,24 @@ body {
   }
 }
 
+/* ---- Menu dietary filter: hide dishes, sections and category chips without the chosen tag ---- */
+
+[data-filter="V"] :is([data-dish], [data-menu-section], [data-section-chip]):not([data-tags~="V"]) {
+  display: none;
+}
+
+[data-filter="VG"] :is([data-dish], [data-menu-section], [data-section-chip]):not([data-tags~="VG"]) {
+  display: none;
+}
+
+[data-filter="GF"] :is([data-dish], [data-menu-section], [data-section-chip]):not([data-tags~="GF"]) {
+  display: none;
+}
+
+[data-filter="Spicy"] :is([data-dish], [data-menu-section], [data-section-chip]):not([data-tags~="Spicy"]) {
+  display: none;
+}
+
 /* ---- Preloader ------------------------------------------------------------ */
 
 .preloader {

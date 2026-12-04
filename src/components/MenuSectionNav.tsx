@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
-type Section = { id: string; title: string };
+type Section = { id: string; title: string; tags?: string };
 
 /**
  * Sticky category bar for the menu. While scrolling, the chip for the section
@@ -19,12 +19,14 @@ export function MenuSectionNav({ sections }: { sections: Section[] }) {
     const update = () => {
       const line = (navRef.current?.getBoundingClientRect().bottom ?? 0) + 120;
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      let current = sections[0]?.id;
-      for (const { id } of sections) {
+      // Only sections currently shown (a dietary filter can hide some).
+      const shown = sections.filter(({ id }) => document.getElementById(id)?.offsetParent);
+      let current = shown[0]?.id;
+      for (const { id } of shown) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= line) current = id;
       }
-      if (atBottom) current = sections[sections.length - 1]?.id;
+      if (atBottom) current = shown[shown.length - 1]?.id;
       setActive(current);
     };
     update();
@@ -72,7 +74,7 @@ export function MenuSectionNav({ sections }: { sections: Section[] }) {
         {sections.map((section) => {
           const isActive = section.id === active;
           return (
-            <li key={section.id} data-section={section.id} className="shrink-0">
+            <li key={section.id} data-section={section.id} data-section-chip data-tags={section.tags} className="shrink-0">
               <a
                 href={`#${section.id}`}
                 aria-current={isActive ? "location" : undefined}
