@@ -45,6 +45,13 @@ const jsonLd = {
 const outlineButton =
   "inline-flex items-center justify-center rounded-full border border-cream/40 px-7 py-3.5 text-sm uppercase tracking-[0.12em] transition-colors hover:border-cream hover:bg-cream hover:text-ink";
 
+/** Dark info card used for opening hours and visit details. */
+const card =
+  "flex flex-col bg-ink p-7 text-cream shadow-[0_24px_60px_rgb(18_8_9/0.18)] md:p-9";
+
+const smallOutlineButton =
+  "inline-flex items-center justify-center rounded-full border border-cream/40 px-5 py-2.5 text-xs uppercase tracking-[0.12em] transition-colors hover:border-cream hover:bg-cream hover:text-ink";
+
 const heroLabels = ["Bold flavors", "Cozy evenings", "Victoria Island", "Lagos"];
 
 function Hero() {
@@ -158,82 +165,82 @@ export default function Home() {
         </section>
 
         {/* Hours */}
-        <section id="hours" className="bg-cream px-5 py-20 md:px-16 md:py-28">
-          <div className="mx-auto w-full max-w-md bg-ink p-7 text-cream shadow-[0_24px_60px_rgb(18_8_9/0.18)] md:p-9">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="eyebrow text-coral">Opening hours</p>
-                <h2 className="mt-3 font-display text-2xl font-black uppercase leading-none md:text-3xl">
-                  Open every day
-                </h2>
-              </div>
-              <span lang="ja" aria-hidden="true" className="font-jp text-2xl text-ember">
-                {restaurant.nameJapanese}
-              </span>
-            </div>
-            <dl className="mt-7 divide-y divide-cream/10 border-y border-cream/10">
-              {hours.map((rule) => (
-                <div key={rule.label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-4">
-                  <dt className="text-sm font-medium uppercase tracking-wide">{rule.label}</dt>
-                  <dd className="text-sm text-cream/70">{rule.description}</dd>
+        {/* Opening hours + Visit: two cards, side by side on larger screens */}
+        <section className="bg-cream px-5 py-20 md:px-16 md:py-28">
+          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2 md:gap-8">
+            <article id="hours" className={card}>
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="eyebrow text-coral">Opening hours</p>
+                  <h2 className="mt-3 font-display text-2xl font-black uppercase leading-none md:text-3xl">
+                    Open every day
+                  </h2>
                 </div>
-              ))}
-            </dl>
-            <div className="mt-6">
-              <OpenStatus tone="dark" />
-            </div>
-          </div>
-        </section>
-
-        {/* Visit */}
-        <section id="visit" className="bg-ink px-5 py-24 md:px-16 md:py-32">
-          <div className="mx-auto max-w-7xl">
-            <p className="eyebrow text-coral">Visit &amp; reservations</p>
-            <h2 className="mt-6 max-w-4xl font-display text-3xl font-black uppercase leading-tight md:text-5xl">
-              Lower lobby, The Federal Palace Hotel
-            </h2>
-            <div className="mt-16 grid gap-12 border-t border-cream/15 pt-12 md:grid-cols-3">
-              <div>
-                <h3 className="eyebrow text-cream/60">Address</h3>
-                <address className="mt-4 text-lg not-italic leading-snug">
-                  {address.line1}
-                  <br />
-                  {address.locality}, {address.city}
-                </address>
-                <a
-                  href={mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`mt-6 ${outlineButton}`}
-                >
-                  Get directions
-                </a>
+                <span lang="ja" aria-hidden="true" className="font-jp text-2xl text-ember">
+                  {restaurant.nameJapanese}
+                </span>
               </div>
-              <div>
-                <h3 className="eyebrow text-cream/60">Reservations</h3>
-                <a href={`tel:${phone.tel}`} className="mt-4 block font-display text-2xl font-black hover:text-coral">
-                  {phone.display}
+              <dl className="mt-7 divide-y divide-cream/10 border-y border-cream/10">
+                {hours.map((rule) => (
+                  <div key={rule.label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-4">
+                    <dt className="text-sm font-medium uppercase tracking-wide">{rule.label}</dt>
+                    <dd className="text-sm text-cream/70">{rule.description}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-auto pt-6">
+                <OpenStatus tone="dark" />
+              </div>
+            </article>
+
+            <article id="visit" className={card}>
+              <p className="eyebrow text-coral">Visit &amp; reservations</p>
+              <h2 className="mt-3 font-display text-2xl font-black uppercase leading-none md:text-3xl">Find us</h2>
+              <dl className="mt-7 divide-y divide-cream/10 border-y border-cream/10">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-4">
+                  <dt className="text-sm font-medium uppercase tracking-wide">Address</dt>
+                  <dd className="text-sm text-cream/70 sm:text-right">
+                    <address className="not-italic">
+                      {address.line1}
+                      <br />
+                      {address.locality}, {address.city}
+                    </address>
+                  </dd>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-4">
+                  <dt className="text-sm font-medium uppercase tracking-wide">Reservations</dt>
+                  <dd className="text-sm">
+                    <a href={`tel:${phone.tel}`} className="text-cream/70 underline-offset-4 hover:text-cream hover:underline">
+                      {phone.display}
+                    </a>
+                  </dd>
+                </div>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-4">
+                  <dt className="text-sm font-medium uppercase tracking-wide">Instagram</dt>
+                  <dd className="text-sm">
+                    <a
+                      href={instagram.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-cream/70 underline-offset-4 hover:text-cream hover:underline"
+                    >
+                      {instagram.handle}
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+              <div className="mt-auto flex flex-wrap gap-3 pt-6">
+                <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className={smallOutlineButton}>
+                  Get directions
                 </a>
                 <Link
                   href="/reserve"
-                  className="mt-5 inline-block rounded-full bg-ember px-6 py-3 text-sm uppercase tracking-[0.12em] transition-opacity hover:opacity-85"
+                  className="inline-flex items-center justify-center rounded-full bg-ember px-5 py-2.5 text-xs uppercase tracking-[0.12em] transition-opacity hover:opacity-85"
                 >
                   Book online
                 </Link>
               </div>
-              <div>
-                <h3 className="eyebrow text-cream/60">Follow</h3>
-                <a
-                  href={instagram.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 block font-display text-2xl font-black hover:text-coral"
-                >
-                  {instagram.handle}
-                </a>
-                <p className="mt-3 text-sm text-cream/70">Menus, moments and what’s new.</p>
-              </div>
-            </div>
+            </article>
           </div>
         </section>
       </main>
