@@ -2,7 +2,8 @@ import Link from "next/link";
 import { FoodShowcase } from "@/components/FoodShowcase";
 import { OpenStatus } from "@/components/OpenStatus";
 import { PhotoFrame } from "@/components/PhotoFrame";
-import { SiteMenu } from "@/components/SiteMenu";
+import { GiantWord } from "@/components/GiantWord";
+import { SiteFooter } from "@/components/SiteFooter";
 import { heroPhotos } from "@/lib/media";
 import { featuredDishes } from "@/lib/menu";
 import { hours, mapsUrl, restaurant } from "@/lib/restaurant";
@@ -54,15 +55,15 @@ function Hero() {
           placeholderClassName="bg-gradient-to-br from-coral to-ember-deep"
           placeholder={<span className="font-jp text-lg text-cream/90 md:text-2xl">侘</span>}
         />
-        <div className="flex justify-center pt-1">
-          <SiteMenu />
-        </div>
-        <Link
-          href="/reserve"
+        <span />
+        <a
+          href={instagram.url}
+          target="_blank"
+          rel="noopener noreferrer"
           className="justify-self-end whitespace-nowrap pt-1.5 text-[11px] font-medium uppercase tracking-[0.12em] underline underline-offset-4 md:text-base"
         >
-          Reserve a table
-        </Link>
+          {instagram.handle}
+        </a>
       </div>
 
       {/* Center portrait, overlapping the giant word */}
@@ -106,18 +107,7 @@ function Hero() {
         <span className="sr-only">
           {restaurant.name} ({restaurant.nameJapanese})
         </span>
-        <svg viewBox="0 0 1000 240" className="block w-full" aria-hidden="true">
-          <text
-            x="4"
-            y="262"
-            textLength="990"
-            lengthAdjust="spacingAndGlyphs"
-            className="fill-ink font-display"
-            style={{ fontSize: 330, fontWeight: 900 }}
-          >
-            WABI
-          </text>
-        </svg>
+        <GiantWord word="WABI" />
       </h1>
     </header>
   );
@@ -138,14 +128,9 @@ export default function Home() {
         <section id="menu" className="bg-ink px-5 pb-28 pt-16 md:px-16 md:pb-36 md:pt-20">
           <div className="mx-auto max-w-7xl">
             <div className="md:ml-[25%]">
-              <a
-                href={instagram.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm uppercase tracking-[0.12em] underline underline-offset-4"
-              >
+              <Link href="/menu" className="text-sm uppercase tracking-[0.12em] underline underline-offset-4">
                 Menu <span aria-hidden="true" className="ml-1 text-xs">↗</span>
-              </a>
+              </Link>
               <h2 className="mt-14 font-display text-4xl font-black uppercase leading-none md:text-6xl">
                 First, the food
               </h2>
@@ -158,7 +143,7 @@ export default function Home() {
         </section>
 
         {/* Mantra */}
-        <section id="story" className="bg-ember px-5 py-24 md:px-16 md:py-36">
+        <section id="about" className="bg-ember px-5 py-24 md:px-16 md:py-36">
           <div className="mx-auto max-w-7xl">
             <p className="eyebrow text-cream/70">
               <span lang="ja" className="font-jp normal-case tracking-normal">{restaurant.nameJapanese}</span> · The beauty of imperfection
@@ -249,15 +234,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="bg-ember px-5 py-8 md:px-16">
-        <div className="eyebrow mx-auto flex max-w-7xl flex-col justify-between gap-3 md:flex-row">
-          <p>
-            <span lang="ja" className="font-jp normal-case tracking-normal">{restaurant.nameJapanese}</span>{" "}
-            {restaurant.name} · {address.locality}, {address.city}
-          </p>
-          <p>Everything here is unforgettable.</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

@@ -24,7 +24,7 @@ export default function ReservePage() {
         </a>
       </header>
 
-      <main className="mx-auto grid w-full max-w-7xl flex-1 gap-12 px-5 pb-20 pt-14 md:px-16 md:pt-20 lg:grid-cols-12">
+      <main className="mx-auto grid w-full max-w-7xl flex-1 gap-12 px-5 pb-36 pt-14 md:px-16 md:pt-20 lg:grid-cols-12">
         <aside className="lg:col-span-4">
           <p className="eyebrow text-ember">Reservations</p>
           <h1 className="mt-5 font-display text-5xl font-black uppercase leading-[0.95] md:text-7xl lg:text-5xl xl:text-6xl">

@@ -20,13 +20,14 @@ npm run lint
 | Path | What |
 | --- | --- |
 | `src/lib/restaurant.ts` | Restaurant details: name, address, phone, Instagram, hours, taglines. |
-| `src/lib/menu.ts` | **Placeholder** dishes for the "First, the food" showcase — replace with the real menu. |
+| `src/lib/menu.ts` | **Placeholder** dishes: `featuredDishes` (homepage showcase) and `menuSections` (the `/menu` page). Replace with the real menu and set `isSampleMenu = false` to remove the "sample menu" notice. |
 | `src/lib/media.ts` | Hero photo slots. Put photos in `public/images/` and set each `src`. |
 | `src/lib/reservations.ts` | Booking rules (party size, 30-day window, 30-min slots, 1-hour lead time), validation, WhatsApp message. |
 | `src/app/reserve/` | The `/reserve` page and the server action that emails each request. |
 | `src/lib/hours.ts` | "Open now" logic, evaluated in Lagos time (`Africa/Lagos`). |
 | `src/app/page.tsx` | The page: hero with the giant cropped "WABI", food showcase, mantra, hours, visit, footer. |
-| `src/components/` | Full-screen menu overlay, dish switcher, photo frame (with placeholder), open-status badge. |
+| `src/app/menu/` | The full menu page: category jump links, priced list, dietary tags. |
+| `src/components/` | Bottom pill navigation (About · Menu · Book now), giant cropped word, dish switcher, photo frame, footer, open-status badge. |
 | `src/app/globals.css` | Palette (cream, ink, ember red, coral) and the ceramic-plate placeholder. |
 
 ## Reservations

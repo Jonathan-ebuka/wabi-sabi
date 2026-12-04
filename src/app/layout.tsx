@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Shippori_Mincho, Unbounded } from "next/font/google";
+import { BottomNav } from "@/components/BottomNav";
 import { restaurant } from "@/lib/restaurant";
 import "./globals.css";
 
@@ -39,6 +40,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#f7f3e4",
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -47,7 +49,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${unbounded.variable} ${inter.variable} ${shippori.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body className="min-h-full flex flex-col font-sans">
+        {children}
+        <BottomNav />
+      </body>
     </html>
   );
 }
