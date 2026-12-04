@@ -13,7 +13,13 @@ function Tile({ photo, className }: { photo: Photo; className: string }) {
     <PhotoFrame
       photo={photo}
       sizes="(min-width: 768px) 30vw, 50vw"
-      className={`relative shadow-[0_18px_40px_-18px_rgb(0_0_0/0.55)] ${className}`}
+      clip={!photo.cutout}
+      // Framed photos cast a soft shadow; cut-outs get one around their own outline.
+      className={`relative ${
+        photo.cutout
+          ? "drop-shadow-[0_18px_22px_rgb(0_0_0/0.35)]"
+          : "shadow-[0_18px_40px_-18px_rgb(0_0_0/0.55)]"
+      } ${className}`}
       placeholderClassName="bg-ember-deep"
       placeholder={<span className="font-jp text-2xl text-cream/25">侘寂</span>}
       data-reveal
@@ -33,7 +39,7 @@ export function Mantra() {
           is perfect.
         </p>
         <Tile photo={photos.one} className="aspect-[3/2] md:col-span-4" />
-        <Tile photo={photos.two} className="aspect-square md:col-span-3 md:mx-auto md:w-4/5" />
+        <Tile photo={photos.two} className="aspect-[4/5] md:col-span-3 md:mx-auto md:w-4/5" />
 
         {/* Row 2 */}
         <p className={`col-span-2 md:col-span-5 md:col-start-5 md:row-start-2 md:text-right ${line}`} data-reveal>
@@ -41,8 +47,8 @@ export function Mantra() {
           <br />
           is extraordinary.
         </p>
-        <Tile photo={photos.three} className="aspect-[3/2] md:col-span-4 md:col-start-1 md:row-start-2" />
-        <Tile photo={photos.four} className="aspect-[3/4] md:col-span-3 md:col-start-10 md:row-start-2 md:mx-auto md:w-3/4" />
+        <Tile photo={photos.three} className="aspect-[7/6] md:col-span-4 md:col-start-1 md:row-start-2" />
+        <Tile photo={photos.four} className="aspect-[4/5] md:col-span-3 md:col-start-10 md:row-start-2 md:mx-auto md:w-3/4" />
 
         {/* Row 3 */}
         <p className={`col-span-2 md:col-span-6 ${line}`} data-reveal>
@@ -50,7 +56,7 @@ export function Mantra() {
           <br />
           is unforgettable.
         </p>
-        <Tile photo={photos.five} className="aspect-[3/2] md:col-span-4" />
+        <Tile photo={photos.five} className="aspect-[3/5] w-3/4 justify-self-center md:col-span-4 md:w-1/2" />
         <div aria-hidden="true" className="flex flex-col items-center justify-center gap-1 md:col-span-2" data-reveal>
           {["", "侘", "寂", ""].map((glyph, i) => (
             <span
