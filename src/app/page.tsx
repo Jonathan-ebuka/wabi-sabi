@@ -4,6 +4,7 @@ import { OpenStatus } from "@/components/OpenStatus";
 import { PhotoFrame } from "@/components/PhotoFrame";
 import { RotatingWords } from "@/components/RotatingWords";
 import { GiantWord } from "@/components/GiantWord";
+import { InkSpread } from "@/components/InkSpread";
 import { TopBar } from "@/components/TopBar";
 import { heroPhotos } from "@/lib/media";
 import { featuredDishes } from "@/lib/menu";
@@ -57,8 +58,8 @@ const smallOutlineButton =
 function Hero() {
   return (
     <header className="relative isolate overflow-hidden bg-cream text-ember">
-      {/* Ink from WABI spreads over the cream as you scroll into the dark section below */}
-      <div aria-hidden="true" data-ink-spread className="ink-spread pointer-events-none absolute inset-0 -z-10 bg-ink" />
+      {/* Ink grows out of each letter of WABI as you scroll into the dark section below */}
+      <InkSpread />
       <TopBar />
 
       {/* Center portrait, overlapping the giant word */}
@@ -96,7 +97,7 @@ function Hero() {
       </div>
 
       {/* Giant word: its foot is cut off where the dark section begins */}
-      <h1 className="relative z-0 mt-1 md:mt-2">
+      <h1 className="relative z-0 mt-1 md:mt-2" data-ink-source>
         <span className="sr-only">
           {restaurant.name} ({restaurant.nameJapanese})
         </span>
