@@ -103,6 +103,97 @@ body {
     visibility 0s linear 0.5s;
 }
 
+.preloader-bars {
+  display: contents;
+}
+
+/* ---- First-visit intro: 侘寂 inked in, then the curtain lifts ------------- */
+
+.intro {
+  display: none;
+}
+
+html[data-intro] .intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+html[data-intro] .preloader-bars {
+  display: none;
+}
+
+html[data-intro] .preloader-hidden {
+  opacity: 1;
+  transform: translateY(-100%);
+  transition:
+    transform 0.9s cubic-bezier(0.76, 0, 0.24, 1),
+    visibility 0s linear 0.9s;
+}
+
+.intro-chars {
+  display: flex;
+  gap: 0.04em;
+  font-size: clamp(6.5rem, 30vw, 15rem);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.intro-char {
+  display: inline-block;
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  filter: blur(14px);
+  transform: scale(1.08);
+  animation: ink-in 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s forwards;
+}
+
+.intro-char + .intro-char {
+  animation-delay: 0.65s;
+}
+
+@keyframes ink-in {
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+.intro-line {
+  display: block;
+  width: 4.5rem;
+  height: 2px;
+  margin: 2rem 0 1.75rem;
+  background: var(--ember);
+  transform: scaleX(0);
+  animation: intro-line 0.7s cubic-bezier(0.7, 0, 0.2, 1) 1.45s forwards;
+}
+
+@keyframes intro-line {
+  to {
+    transform: none;
+  }
+}
+
+.intro-word {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: intro-word 0.7s ease 1.75s forwards;
+}
+
+@keyframes intro-word {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* If JavaScript never runs, don't leave the page covered. */
 .preloader:not([data-ready]) {
   animation: preloader-failsafe 0.5s ease 4s forwards;

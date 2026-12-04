@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Shippori_Mincho, Unbounded } from "next/font/google";
 import { BottomNav } from "@/components/BottomNav";
 import { Preloader } from "@/components/Preloader";
+import { introScript } from "@/lib/intro";
 import { restaurant } from "@/lib/restaurant";
 import "./globals.css";
 
@@ -48,8 +49,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // The intro script may add data-intro before React hydrates.
+      suppressHydrationWarning
       className={`${unbounded.variable} ${inter.variable} ${shippori.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      </head>
       <body className="min-h-full flex flex-col font-sans">
         {children}
         <BottomNav />
