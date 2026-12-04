@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { GiantWord } from "@/components/GiantWord";
 import { MenuSectionNav } from "@/components/MenuSectionNav";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -91,15 +90,6 @@ export default function MenuPage() {
               ))}
             </ul>
             <p>Tell us about any allergies when you book or order.</p>
-          </div>
-
-          <div className="mt-20 text-center" data-reveal>
-            <Link
-              href="/reserve"
-              className="inline-block rounded-full bg-ember px-8 py-4 text-sm uppercase tracking-[0.12em] text-cream transition-opacity hover:opacity-85"
-            >
-              Reserve a table
-            </Link>
           </div>
         </div>
       </main>
