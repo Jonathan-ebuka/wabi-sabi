@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FoodShowcase } from "@/components/FoodShowcase";
 import { OpenStatus } from "@/components/OpenStatus";
 import { PhotoFrame } from "@/components/PhotoFrame";
+import { Mantra } from "@/components/Mantra";
 import { RotatingWords } from "@/components/RotatingWords";
 import { ScrollTopBar } from "@/components/ScrollTopBar";
 import { GiantWord } from "@/components/GiantWord";
@@ -144,15 +145,7 @@ export default function Home() {
 
         {/* Mantra */}
         <section id="about" className="overflow-hidden bg-ember px-5 py-24 md:px-16 md:py-36">
-          <div className="mx-auto max-w-7xl">
-            <ol className="space-y-4 text-center md:space-y-6" data-reveal-stagger>
-              {restaurant.mantra.map((line, i) => (
-                <li key={line} data-drift={i % 2 ? "-6" : "6"} className="font-display text-3xl font-black uppercase leading-[1.05] md:text-6xl">
-                  {line}
-                </li>
-              ))}
-            </ol>
-          </div>
+          <Mantra />
         </section>
 
         {/* Hours */}

@@ -16,3 +16,12 @@ export const heroPhotos = {
   small: { src: null, alt: "Close-up of a dish being served" },
   detail: { src: null, alt: "Detail of a plated dish" },
 } satisfies Record<string, Photo>;
+
+/** The five photos set between the lines of the mantra (homepage "about" section). */
+export const mantraPhotos = {
+  one: { src: null, alt: "Wabi Sabi photo 1" },
+  two: { src: null, alt: "Wabi Sabi photo 2" },
+  three: { src: null, alt: "Wabi Sabi photo 3" },
+  four: { src: null, alt: "Wabi Sabi photo 4" },
+  five: { src: null, alt: "Wabi Sabi photo 5" },
+} satisfies Record<string, Photo>;
