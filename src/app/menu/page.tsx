@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GiantWord } from "@/components/GiantWord";
+import { MenuSectionNav } from "@/components/MenuSectionNav";
 import { TopBar } from "@/components/TopBar";
 import { type DietaryTag, dietaryLabels, formatPrice, menuSections } from "@/lib/menu";
 import { restaurant } from "@/lib/restaurant";
@@ -35,21 +36,8 @@ export default function MenuPage() {
       </header>
 
       <main className="flex-1 bg-cream text-ink">
-        {/* Category jump links */}
-        <nav aria-label="Menu sections" className="sticky top-0 z-30 border-b border-ink/10 bg-cream/95 backdrop-blur">
-          <ul className="mx-auto flex max-w-7xl no-scrollbar gap-2 overflow-x-auto px-5 py-3 md:px-16">
-            {menuSections.map((section) => (
-              <li key={section.id} className="shrink-0">
-                <a
-                  href={`#${section.id}`}
-                  className="block rounded-full border border-ink/15 px-4 py-2 text-xs uppercase tracking-[0.12em] text-ink/75 transition-colors hover:border-ink hover:bg-ink hover:text-cream"
-                >
-                  {section.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        {/* Category jump links: the current section is highlighted and slides to the front */}
+        <MenuSectionNav sections={menuSections.map(({ id, title }) => ({ id, title }))} />
 
         <div className="mx-auto max-w-7xl px-5 pb-36 pt-16 md:px-16 md:pb-24 md:pt-24">
 
