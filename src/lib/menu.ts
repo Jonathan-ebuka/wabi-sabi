@@ -8,27 +8,40 @@ export type Dish = {
 };
 
 /**
- * PLACEHOLDER dishes — replace with Wabi Sabi's real menu items and photos.
- * The site shows these in the "First, the food" showcase.
+ * Dishes in the homepage "First, the food" showcase. Photos are cut-outs on a
+ * transparent background (public/images/dishes). Names and notes describe what
+ * is in each photo: confirm them against the real menu.
  */
 export const featuredDishes: Dish[] = [
   {
-    id: "signature",
-    name: "Chef’s Signature",
-    notes: ["Ingredients", "coming soon"],
-    photo: { src: null, alt: "Chef’s signature dish" },
+    id: "gyoza",
+    name: "Gyoza",
+    notes: ["Pan-fried", "Spring onion", "Two dips"],
+    photo: {
+      src: "/images/dishes/gyoza.webp",
+      alt: "Pan-fried gyoza on a wooden tray with two dipping sauces, chopsticks and a red chilli on a bamboo mat",
+      cutout: true,
+    },
   },
   {
-    id: "favourite",
-    name: "House Favourite",
-    notes: ["Ingredients", "coming soon"],
-    photo: { src: null, alt: "House favourite dish" },
+    id: "ramen",
+    name: "Tonkotsu Ramen",
+    notes: ["Chashu pork", "Soft egg", "Nori", "Spring onion"],
+    photo: {
+      src: "/images/dishes/ramen.webp",
+      alt: "A bowl of ramen with chashu pork, a soft-boiled egg, nori, spring onion and noodles",
+      cutout: true,
+    },
   },
   {
-    id: "sweet",
-    name: "Sweet Finish",
-    notes: ["Ingredients", "coming soon"],
-    photo: { src: null, alt: "Dessert" },
+    id: "greens",
+    name: "Wok-fried Greens",
+    notes: ["Garlic", "Red chilli"],
+    photo: {
+      src: "/images/dishes/greens.webp",
+      alt: "Wok-fried greens with garlic and sliced red chilli on a dark stone plate",
+      cutout: true,
+    },
   },
 ];
 

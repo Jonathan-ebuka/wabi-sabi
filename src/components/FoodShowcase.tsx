@@ -32,7 +32,8 @@ export function FoodShowcase({ dishes }: { dishes: Dish[] }) {
           key={active.id}
           photo={active.photo}
           sizes="(max-width: 768px) 90vw, 40vw"
-          className="rise relative mx-auto aspect-square w-[80vw] max-w-md rounded-full md:w-full"
+          clip={false}
+          className="rise relative mx-auto aspect-square w-[80vw] max-w-md rounded-full drop-shadow-[0_28px_40px_rgb(0_0_0/0.45)] md:w-full"
           placeholderClassName="plate rounded-full"
         />
       </div>

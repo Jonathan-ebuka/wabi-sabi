@@ -6,6 +6,8 @@ type Props = Omit<React.HTMLAttributes<HTMLDivElement>, "placeholder"> & {
   sizes: string;
   className?: string;
   priority?: boolean;
+  /** Crop the photo to the frame (default). Turn off to show a cut-out photo whole. */
+  clip?: boolean;
   /** Shown inside the frame while no photo has been supplied. */
   placeholder?: React.ReactNode;
   placeholderClassName?: string;
@@ -17,14 +19,22 @@ export function PhotoFrame({
   sizes,
   className = "",
   priority,
+  clip = true,
   placeholder,
   placeholderClassName = "bg-ember",
   ...rest
 }: Props) {
   return (
-    <div {...rest} className={`overflow-hidden ${className}`}>
+    <div {...rest} className={`${clip || !photo.src ? "overflow-hidden" : ""} ${className}`}>
       {photo.src ? (
-        <Image src={photo.src} alt={photo.alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          fill
+          sizes={sizes}
+          priority={priority}
+          className={photo.cutout ? "object-contain" : "object-cover"}
+        />
       ) : (
         <div
           role="img"
