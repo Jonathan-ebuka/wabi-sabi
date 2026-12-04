@@ -22,10 +22,34 @@ npm run lint
 | `src/lib/restaurant.ts` | Restaurant details: name, address, phone, Instagram, hours, taglines. |
 | `src/lib/menu.ts` | **Placeholder** dishes for the "First, the food" showcase — replace with the real menu. |
 | `src/lib/media.ts` | Hero photo slots. Put photos in `public/images/` and set each `src`. |
+| `src/lib/reservations.ts` | Booking rules (party size, 30-day window, 30-min slots, 1-hour lead time), validation, WhatsApp message. |
+| `src/app/reserve/` | The `/reserve` page and the server action that emails each request. |
 | `src/lib/hours.ts` | "Open now" logic, evaluated in Lagos time (`Africa/Lagos`). |
 | `src/app/page.tsx` | The page: hero with the giant cropped "WABI", food showcase, mantra, hours, visit, footer. |
 | `src/components/` | Full-screen menu overlay, dish switcher, photo frame (with placeholder), open-status badge. |
 | `src/app/globals.css` | Palette (cream, ink, ember red, coral) and the ceramic-plate placeholder. |
+
+## Reservations
+
+Guests book at `/reserve` in five steps: guests → date → time → details → review. When they press **Send reservation request**:
+
+1. **Email:** the server emails the request to the restaurant via [Resend](https://resend.com). The guest's email, if given, is set as the reply-to address.
+2. **WhatsApp:** WhatsApp opens with the booking already filled in for 0707 131 3131. The guest taps Send.
+
+Each request has a reference such as `WS-7KQ2M` in both the email and the WhatsApp message. Requests are not stored anywhere else, and a table is only confirmed once the restaurant replies.
+
+### Turning on reservation emails
+
+1. Create a free account at resend.com and an API key.
+2. In Vercel → Project → Settings → Environment Variables, add:
+   - `RESEND_API_KEY`: the key
+   - `RESERVATION_EMAIL_TO`: the inbox that receives bookings (comma-separate several)
+   - `RESERVATION_EMAIL_FROM` (optional): e.g. `Wabi Sabi Reservations <reservations@yourdomain.com>`. The domain must be verified in Resend. Without it, Resend's test sender is used, which only delivers to the Resend account owner's own email.
+3. Redeploy.
+
+Until these are set, bookings still work through WhatsApp, and the confirmation screen asks the guest to tap Send there.
+
+Online slots run from opening time to the `lastSeating` time in `src/lib/restaurant.ts`, currently 10:00 PM every day. Change it to match the kitchen.
 
 ## Adding photos
 

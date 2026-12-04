@@ -8,6 +8,7 @@ const links = [
   { href: "#story", label: "Story" },
   { href: "#hours", label: "Hours" },
   { href: "#visit", label: "Visit" },
+  { href: "/reserve", label: "Reserve" },
 ];
 
 /** The three-line menu button and its full-screen navigation overlay. */
@@ -75,7 +76,7 @@ export function SiteMenu() {
             </ul>
           </nav>
           <div className="eyebrow flex flex-wrap justify-between gap-4">
-            <a href={`tel:${restaurant.phone.tel}`}>Reserve · {restaurant.phone.display}</a>
+            <a href={`tel:${restaurant.phone.tel}`}>Call · {restaurant.phone.display}</a>
             <a href={restaurant.instagram.url} target="_blank" rel="noopener noreferrer">
               {restaurant.instagram.handle}
             </a>

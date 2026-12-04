@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FoodShowcase } from "@/components/FoodShowcase";
 import { OpenStatus } from "@/components/OpenStatus";
 import { PhotoFrame } from "@/components/PhotoFrame";
@@ -56,12 +57,12 @@ function Hero() {
         <div className="flex justify-center pt-1">
           <SiteMenu />
         </div>
-        <a
-          href={`tel:${phone.tel}`}
+        <Link
+          href="/reserve"
           className="justify-self-end whitespace-nowrap pt-1.5 text-[11px] font-medium uppercase tracking-[0.12em] underline underline-offset-4 md:text-base"
         >
           Reserve a table
-        </a>
+        </Link>
       </div>
 
       {/* Center portrait, overlapping the giant word */}
@@ -224,7 +225,12 @@ export default function Home() {
                 <a href={`tel:${phone.tel}`} className="mt-4 block font-display text-2xl font-black hover:text-coral">
                   {phone.display}
                 </a>
-                <p className="mt-3 text-sm text-cream/70">Call ahead to book your table.</p>
+                <Link
+                  href="/reserve"
+                  className="mt-5 inline-block rounded-full bg-ember px-6 py-3 text-sm uppercase tracking-[0.12em] transition-opacity hover:opacity-85"
+                >
+                  Book online
+                </Link>
               </div>
               <div>
                 <h3 className="eyebrow text-cream/60">Follow</h3>
