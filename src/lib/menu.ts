@@ -76,30 +76,31 @@ export type MenuSection = {
 };
 
 /**
- * SAMPLE MENU — every dish and price below is a placeholder to show the layout.
- * Replace with Wabi Sabi's real menu before launch.
+ * SAMPLE MENU — every dish and price below is a placeholder to show the layout,
+ * and some photos are reused across dishes. Replace with Wabi Sabi's real menu
+ * and photos before launch.
  */
+const img = (name: string) => `/images/menu/${name}.webp`;
+
 export const menuSections: MenuSection[] = [
   {
     id: "small-plates",
     title: "Small plates",
     note: "To share, or not.",
     items: [
-      { name: "Edamame", description: "Sea salt / Chilli / Lime", price: 8500, tags: ["VG", "GF"] },
       { name: "Prawn gyoza", description: "Pan-fried / Black vinegar / Chilli oil", price: 14000, tags: ["Spicy"], photo: "/images/dishes/gyoza.webp" },
-      { name: "Crispy rice", description: "Spicy tuna / Jalapeño / Spring onion", price: 16500, tags: ["Spicy"] },
-      { name: "Chicken karaage", description: "Yuzu mayo / Shichimi", price: 13000 },
+      { name: "Tomato miso soup", description: "Silken tofu / Herbs", price: 8500, tags: ["VG"], photo: img("tomato-soup") },
+      { name: "Coconut chicken soup", description: "Mushroom / Lemongrass / Coriander", price: 11000, tags: ["GF"], photo: img("coconut-soup") },
     ],
   },
   {
     id: "raw",
-    title: "Raw",
+    title: "Sushi & raw",
     items: [
       { name: "Ebi nigiri", description: "Sweet prawn / Sushi rice / Two pieces", price: 9500, photo: "/images/mantra/nigiri.webp" },
       { name: "Wabi roll", description: "Crab / Tuna / Cucumber / Unagi glaze", price: 18500, photo: "/images/mantra/roll.webp" },
-      { name: "Yellowtail crudo", description: "Citrus ponzu / Spring onion / Chilli", price: 22000, tags: ["GF"] },
-      { name: "Salmon sashimi", description: "Five slices / Fresh wasabi", price: 19000, tags: ["GF"] },
-      { name: "Tuna tataki", description: "Seared / Garlic chips / Ponzu", price: 21000 },
+      { name: "Salmon nigiri", description: "Two pieces / Fresh wasabi", price: 11000, tags: ["GF"], photo: "/images/mantra/nigiri.webp" },
+      { name: "Spicy tuna roll", description: "Tuna / Chilli mayo / Spring onion", price: 17000, tags: ["Spicy"], photo: "/images/mantra/roll.webp" },
     ],
   },
   {
@@ -107,19 +108,20 @@ export const menuSections: MenuSection[] = [
     title: "Mains",
     items: [
       { name: "Tonkotsu ramen", description: "Chashu / Soft egg / Nori / Spring onion", price: 22000, photo: "/images/mantra/ramen-bowl.webp" },
+      { name: "Shoyu ramen", description: "Soy broth / Pork belly / Soft egg", price: 21000, photo: img("shoyu-ramen") },
+      { name: "Spicy miso ramen", description: "Chilli broth / Soft egg / Sesame", price: 21000, tags: ["Spicy"], photo: img("spicy-ramen") },
+      { name: "Katsudon", description: "Pork cutlet / Egg / Rice", price: 19000, photo: img("katsudon") },
+      { name: "Beef bibimbap", description: "Rice / Fried egg / Greens / Gochujang", price: 20000, tags: ["Spicy"], photo: img("bibimbap") },
+      { name: "Braised short rib", description: "Soy glaze / Root vegetables", price: 42000, tags: ["GF"], photo: img("short-rib") },
       { name: "Whole grilled fish", description: "Golden broth / Green beans", price: 38000, tags: ["GF"], photo: "/images/dishes/fish.webp" },
-      { name: "Black cod", description: "Miso glaze / Pickled ginger", price: 45000 },
-      { name: "Wagyu striploin", description: "Charcoal grilled / Wasabi butter", price: 65000, tags: ["GF"] },
-      { name: "Chicken teriyaki", description: "Grilled thigh / Sesame / Rice", price: 24000 },
-      { name: "Mushroom udon", description: "Wild mushrooms / Truffle dashi", price: 18000, tags: ["V"] },
     ],
   },
   {
     id: "sides",
     title: "Sides",
     items: [
-      { name: "Steamed rice", description: "Short grain", price: 4000, tags: ["VG", "GF"] },
-      { name: "Charred greens", description: "Garlic / Soy butter", price: 6500, tags: ["V"] },
+      { name: "Miso soup", description: "Tofu / Herbs", price: 5000, tags: ["VG", "GF"], photo: img("tomato-soup") },
+      { name: "Vegetable bibimbap", description: "Rice / Greens / Pickles", price: 12000, tags: ["V"], photo: img("bibimbap") },
     ],
   },
   {
@@ -127,17 +129,16 @@ export const menuSections: MenuSection[] = [
     title: "Desserts",
     items: [
       { name: "Caramelised peach", description: "Whipped cream / Toasted almonds / Basil", price: 11000, tags: ["V"], photo: "/images/dishes/peach.webp" },
-      { name: "Matcha cheesecake", description: "White chocolate / Berries", price: 12000, tags: ["V"] },
-      { name: "Yuzu sorbet", description: "Three scoops", price: 9000, tags: ["VG", "GF"] },
+      { name: "Peach & matcha", description: "Matcha cream / Almond crumb", price: 12000, tags: ["V"], photo: "/images/dishes/peach.webp" },
     ],
   },
   {
     id: "drinks",
     title: "Drinks",
     items: [
-      { name: "Yuzu spritz", description: "Yuzu / Soda / Mint", price: 9500, tags: ["VG"] },
-      { name: "Lychee cooler", description: "Lychee / Lime / Ginger", price: 8500, tags: ["VG"] },
-      { name: "Iced green tea", description: "Cold brewed", price: 5000, tags: ["VG"] },
+      { name: "Yuzu lemonade", description: "Lemon / Yuzu / Rosemary", price: 7500, tags: ["VG", "GF"], photo: img("lemonade") },
+      { name: "Citrus spritz", description: "Grapefruit / Orange / Lime / Soda", price: 9500, tags: ["VG", "GF"], photo: img("citrus-spritz") },
+      { name: "Cherry soda", description: "Cherry / Orange / Soda", price: 6500, tags: ["VG", "GF"], photo: img("cherry-soda") },
     ],
   },
 ];
