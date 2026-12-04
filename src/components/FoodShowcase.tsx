@@ -1,0 +1,59 @@
+"use client";
+
+import { useState } from "react";
+import { PhotoFrame } from "@/components/PhotoFrame";
+import type { Dish } from "@/lib/menu";
+
+/** "First, the food": one large featured plate, with small plates to switch between dishes. */
+export function FoodShowcase({ dishes }: { dishes: Dish[] }) {
+  const [activeId, setActiveId] = useState(dishes[0]?.id);
+  const active = dishes.find((d) => d.id === activeId) ?? dishes[0];
+  if (!active) return null;
+
+  return (
+    <div className="mt-20 grid items-center gap-12 md:mt-28 md:grid-cols-12 md:gap-6">
+      <div className="order-2 md:order-1 md:col-span-3" aria-live="polite">
+        <h3 className="text-2xl font-medium uppercase leading-tight md:text-[1.7rem]">{active.name}</h3>
+        <p className="mt-4 max-w-[12rem] text-sm leading-snug tracking-wide text-cream/80">
+          {active.notes.join(" / ")}
+        </p>
+      </div>
+
+      <div className="order-1 md:order-2 md:col-span-6 md:col-start-4">
+        <PhotoFrame
+          key={active.id}
+          photo={active.photo}
+          sizes="(max-width: 768px) 90vw, 40vw"
+          className="rise relative mx-auto aspect-square w-[80vw] max-w-md rounded-full md:w-full"
+          placeholderClassName="plate rounded-full"
+        />
+      </div>
+
+      <ul className="order-3 flex gap-6 self-end md:col-span-3 md:justify-end">
+        {dishes.map((dish) => {
+          const selected = dish.id === active.id;
+          return (
+            <li key={dish.id}>
+              <button
+                type="button"
+                onClick={() => setActiveId(dish.id)}
+                aria-pressed={selected}
+                className="group flex w-20 flex-col items-center gap-3 text-center"
+              >
+                <PhotoFrame
+                  photo={dish.photo}
+                  sizes="80px"
+                  className={`relative size-16 rounded-full ring-1 ring-offset-4 ring-offset-ink transition ${
+                    selected ? "ring-cream" : "ring-transparent opacity-70 group-hover:opacity-100"
+                  }`}
+                  placeholderClassName="plate rounded-full"
+                />
+                <span className="eyebrow leading-snug">{dish.name}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}

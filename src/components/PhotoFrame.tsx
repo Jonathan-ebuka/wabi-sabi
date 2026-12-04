@@ -1,0 +1,38 @@
+import Image from "next/image";
+import type { Photo } from "@/lib/media";
+
+type Props = {
+  photo: Photo;
+  sizes: string;
+  className?: string;
+  priority?: boolean;
+  /** Shown inside the frame while no photo has been supplied. */
+  placeholder?: React.ReactNode;
+  placeholderClassName?: string;
+};
+
+/** A cropped photo (give `className` a position: relative or absolute), or a branded placeholder block until a real photo is added. */
+export function PhotoFrame({
+  photo,
+  sizes,
+  className = "",
+  priority,
+  placeholder,
+  placeholderClassName = "bg-ember",
+}: Props) {
+  return (
+    <div className={`overflow-hidden ${className}`}>
+      {photo.src ? (
+        <Image src={photo.src} alt={photo.alt} fill sizes={sizes} priority={priority} className="object-cover" />
+      ) : (
+        <div
+          role="img"
+          aria-label={photo.alt}
+          className={`absolute inset-0 flex items-center justify-center ${placeholderClassName}`}
+        >
+          {placeholder}
+        </div>
+      )}
+    </div>
+  );
+}

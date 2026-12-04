@@ -5,8 +5,8 @@ import { getOpenStatus, type OpenStatus as Status } from "@/lib/hours";
 
 const dotColor: Record<Status["state"], string> = {
   open: "bg-emerald-400",
-  later: "bg-kin",
-  closed: "bg-clay",
+  later: "bg-coral",
+  closed: "bg-ember",
 };
 
 /**
@@ -25,11 +25,11 @@ export function OpenStatus() {
 
   return (
     <p
-      className="inline-flex min-h-8 items-center gap-2.5 rounded-full border border-washi/15 px-4 py-1.5 text-sm text-washi-dim"
+      className="inline-flex min-h-8 items-center gap-2.5 rounded-full border border-ink/15 px-4 py-1.5 text-sm text-ink/70"
       aria-live="polite"
     >
       <span
-        className={`size-2 rounded-full ${status ? dotColor[status.state] : "bg-washi/30"}`}
+        className={`size-2 rounded-full ${status ? dotColor[status.state] : "bg-ink/30"}`}
         aria-hidden="true"
       />
       {status ? status.detail : "Open every day"}

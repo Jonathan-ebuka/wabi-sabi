@@ -1,13 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter, Shippori_Mincho } from "next/font/google";
+import { Inter, Shippori_Mincho, Unbounded } from "next/font/google";
 import { restaurant } from "@/lib/restaurant";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const unbounded = Unbounded({
+  variable: "--font-unbounded",
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  style: ["normal", "italic"],
+  weight: ["500", "800", "900"],
 });
 
 const inter = Inter({
@@ -39,14 +38,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#14110f",
+  themeColor: "#f7f3e4",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${inter.variable} ${shippori.variable} h-full antialiased`}
+      className={`${unbounded.variable} ${inter.variable} ${shippori.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">{children}</body>
     </html>

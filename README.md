@@ -19,10 +19,21 @@ npm run lint
 
 | Path | What |
 | --- | --- |
-| `src/lib/restaurant.ts` | All restaurant details: name, address, phone, Instagram, hours, taglines. Edit here to update the site. |
+| `src/lib/restaurant.ts` | Restaurant details: name, address, phone, Instagram, hours, taglines. |
+| `src/lib/menu.ts` | **Placeholder** dishes for the "First, the food" showcase — replace with the real menu. |
+| `src/lib/media.ts` | Hero photo slots. Put photos in `public/images/` and set each `src`. |
 | `src/lib/hours.ts` | "Open now" logic, evaluated in Lagos time (`Africa/Lagos`). |
-| `src/app/page.tsx` | The single-page site: hero, philosophy, hours, visit & reservations, plus schema.org `Restaurant` JSON-LD. |
-| `src/components/` | Header, ensō illustration, live open-status badge. |
-| `src/app/globals.css` | Palette (sumi ink, washi paper, kintsugi gold) and animations. |
+| `src/app/page.tsx` | The page: hero with the giant cropped "WABI", food showcase, mantra, hours, visit, footer. |
+| `src/components/` | Full-screen menu overlay, dish switcher, photo frame (with placeholder), open-status badge. |
+| `src/app/globals.css` | Palette (cream, ink, ember red, coral) and the ceramic-plate placeholder. |
 
-Weekday dinner has no published closing time, so the site says "Dinner from 5:00 PM" rather than inventing one — add a `closes` time in `restaurant.ts` once it's confirmed.
+## Adding photos
+
+Every image spot shows a branded placeholder until a photo is supplied:
+
+1. Copy the photo into `public/images/`, e.g. `public/images/hero-portrait.jpg`.
+2. Set `src: "/images/hero-portrait.jpg"` for that slot in `src/lib/media.ts` (hero) or `src/lib/menu.ts` (dishes).
+
+Dish photos work best as top-down shots on a round plate, cropped square.
+
+Weekday dinner has no published closing time, so the site says "Dinner from 5:00 PM" — add a `closes` time in `restaurant.ts` once confirmed.

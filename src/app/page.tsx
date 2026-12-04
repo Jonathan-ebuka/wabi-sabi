@@ -1,6 +1,9 @@
-import { Enso } from "@/components/Enso";
-import { Header } from "@/components/Header";
+import { FoodShowcase } from "@/components/FoodShowcase";
 import { OpenStatus } from "@/components/OpenStatus";
+import { PhotoFrame } from "@/components/PhotoFrame";
+import { SiteMenu } from "@/components/SiteMenu";
+import { heroPhotos } from "@/lib/media";
+import { featuredDishes } from "@/lib/menu";
 import { hours, mapsUrl, restaurant } from "@/lib/restaurant";
 
 const { address, phone, instagram } = restaurant;
@@ -35,6 +38,90 @@ const jsonLd = {
   ],
 };
 
+const heroLabels = ["Bold flavors", "Cozy evenings", "Victoria Island", "Lagos"];
+
+function Hero() {
+  return (
+    <header className="relative overflow-hidden bg-cream text-ember">
+      {/* Top bar */}
+      <div className="relative z-20 grid grid-cols-3 items-start px-5 pt-5 md:px-16 md:pt-6">
+        <PhotoFrame
+          photo={heroPhotos.small}
+          sizes="96px"
+          priority
+          className="relative size-14 md:size-21"
+          placeholderClassName="bg-gradient-to-br from-coral to-ember-deep"
+          placeholder={<span className="font-jp text-lg text-cream/90 md:text-2xl">侘</span>}
+        />
+        <div className="flex justify-center pt-1">
+          <SiteMenu />
+        </div>
+        <a
+          href={`tel:${phone.tel}`}
+          className="justify-self-end whitespace-nowrap pt-1.5 text-[11px] font-medium uppercase tracking-[0.12em] underline underline-offset-4 md:text-base"
+        >
+          Reserve a table
+        </a>
+      </div>
+
+      {/* Center portrait, overlapping the giant word */}
+      <PhotoFrame
+        photo={heroPhotos.portrait}
+        sizes="(max-width: 768px) 40vw, 20vw"
+        priority
+        className="rise absolute left-1/2 top-[26vw] z-10 aspect-[4/5] w-[30vw] -translate-x-1/2 md:top-[7.5vw] md:w-[20vw]"
+        placeholderClassName="bg-gradient-to-b from-ember to-ember-deep"
+        placeholder={
+          <span lang="ja" className="font-jp text-[12vw] leading-none text-cream [writing-mode:vertical-rl] md:text-[7vw]">
+            {restaurant.nameJapanese}
+          </span>
+        }
+      />
+
+      {/* Right detail square */}
+      <PhotoFrame
+        photo={heroPhotos.detail}
+        sizes="96px"
+        className="absolute right-16 top-[12.5vw] z-10 hidden size-[6.5vw] md:block"
+        placeholderClassName="bg-gradient-to-tr from-coral via-[#f08a6a] to-coral"
+      />
+
+      {/* Label row */}
+      <ul className="eyebrow relative z-0 mt-[32vw] text-[10px]! md:text-[0.6875rem]! flex justify-between px-5 md:mt-[14.5vw] md:px-16">
+        {heroLabels.map((label, i) => (
+          <li
+            key={label}
+            className={`${i < 2 ? "hidden md:block" : ""} ${i === 1 ? "md:mr-auto md:ml-[12vw]" : ""} ${
+              i === 2 ? "md:mr-[8vw]" : ""
+            }`}
+          >
+            {label}
+          </li>
+        ))}
+      </ul>
+
+      {/* Giant word: its foot is cut off where the dark section begins */}
+      <h1 className="relative z-0 mt-1 md:mt-2">
+        <span className="sr-only">
+          {restaurant.name} ({restaurant.nameJapanese})
+        </span>
+        <svg viewBox="0 0 1000 240" className="block w-full" aria-hidden="true">
+          <text
+            x="4"
+            y="262"
+            textLength="990"
+            lengthAdjust="spacingAndGlyphs"
+            className="fill-ink font-display"
+            style={{ fontSize: 330, fontWeight: 900 }}
+          >
+            WABI
+          </text>
+        </svg>
+      </h1>
+    </header>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -42,99 +129,66 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <Header />
 
-      <main id="top" className="flex-1">
-        {/* Hero */}
-        <section className="relative flex min-h-svh items-center overflow-hidden px-6 pt-16">
-          <Enso className="pointer-events-none absolute right-[-6rem] top-1/2 hidden w-[38rem] max-w-none -translate-y-1/2 text-washi/[0.07] md:block lg:right-0" />
-          <div className="relative mx-auto grid w-full max-w-6xl gap-12 md:grid-cols-[auto_1fr] md:items-center">
-            <p
-              lang="ja"
-              className="rise font-jp text-7xl leading-none text-kin md:text-9xl md:[writing-mode:vertical-rl]"
-            >
-              {restaurant.nameJapanese}
-            </p>
-            <div className="max-w-2xl">
-              <p className="rise text-xs uppercase tracking-[0.4em] text-washi-dim [animation-delay:150ms]">
-                {restaurant.category} · {address.locality}, {address.city}
-              </p>
-              <h1 className="rise mt-5 font-serif text-6xl font-light leading-[0.95] tracking-tight md:text-8xl [animation-delay:250ms]">
-                {restaurant.name}
-              </h1>
-              <p className="rise mt-8 max-w-lg font-serif text-2xl italic leading-snug text-washi/85 md:text-3xl [animation-delay:400ms]">
+      <Hero />
+
+      <main className="flex-1">
+        {/* First, the food */}
+        <section id="menu" className="bg-ink px-5 pb-28 pt-16 md:px-16 md:pb-36 md:pt-20">
+          <div className="mx-auto max-w-7xl">
+            <div className="md:ml-[25%]">
+              <a
+                href={instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm uppercase tracking-[0.12em] underline underline-offset-4"
+              >
+                Menu <span aria-hidden="true" className="ml-1 text-xs">↗</span>
+              </a>
+              <h2 className="mt-14 font-display text-4xl font-black uppercase leading-none md:text-6xl">
+                First, the food
+              </h2>
+              <p className="mt-6 max-w-[17rem] text-sm leading-snug tracking-wide text-cream/80">
                 {restaurant.tagline}
               </p>
-              <div className="rise mt-10 flex flex-wrap items-center gap-4 [animation-delay:550ms]">
-                <a
-                  href={`tel:${phone.tel}`}
-                  className="rounded-full bg-kin px-7 py-3 text-sm font-medium text-sumi transition-opacity hover:opacity-85"
-                >
-                  Reserve · {phone.display}
-                </a>
-                <a
-                  href="#visit"
-                  className="rounded-full border border-washi/25 px-7 py-3 text-sm transition-colors hover:border-washi/60"
-                >
-                  Find us
-                </a>
-              </div>
-              <div className="rise mt-10 [animation-delay:700ms]">
-                <OpenStatus />
-              </div>
             </div>
+            <FoodShowcase dishes={featuredDishes} />
           </div>
         </section>
 
         {/* Mantra */}
-        <section id="philosophy" className="border-y border-washi/10 bg-sumi-soft px-6 py-28 md:py-40">
-          <div className="mx-auto max-w-5xl">
-            <p className="text-xs uppercase tracking-[0.4em] text-kin">
-              <span lang="ja" className="font-jp tracking-normal">侘寂</span> · the beauty of imperfection
+        <section id="story" className="bg-ember px-5 py-24 md:px-16 md:py-36">
+          <div className="mx-auto max-w-7xl">
+            <p className="eyebrow text-cream/70">
+              <span lang="ja" className="font-jp normal-case tracking-normal">{restaurant.nameJapanese}</span> · The beauty of imperfection
             </p>
-            <ol className="mt-12 space-y-6 md:space-y-8">
-              {restaurant.mantra.map((line, i) => (
-                <li
-                  key={line}
-                  className="font-serif text-4xl font-light leading-tight md:text-6xl"
-                  style={{ opacity: 0.55 + i * 0.225 }}
-                >
-                  {i === 1 ? (
-                    <>
-                      Something here is <em className="text-kin">extraordinary.</em>
-                    </>
-                  ) : (
-                    line
-                  )}
+            <ol className="mt-12 space-y-4 md:space-y-6">
+              {restaurant.mantra.map((line) => (
+                <li key={line} className="font-display text-3xl font-black uppercase leading-[1.05] md:text-6xl">
+                  {line}
                 </li>
               ))}
             </ol>
-            <p className="mt-16 max-w-xl leading-relaxed text-washi-dim">
-              Wabi-sabi finds beauty in what is weathered, uneven and honest — the
-              cracked bowl mended with gold, the candle burned low, the table that
-              stays long after the plates are cleared. That is the evening we
-              set for you.
-            </p>
           </div>
         </section>
 
         {/* Hours */}
-        <section id="hours" className="px-6 py-28 md:py-36">
-          <div className="mx-auto grid max-w-6xl gap-16 md:grid-cols-2">
-            <div>
-              <p className="text-xs uppercase tracking-[0.4em] text-kin">Hours</p>
-              <h2 className="mt-5 font-serif text-5xl font-light md:text-6xl">
-                Open every day.
+        <section id="hours" className="bg-cream px-5 py-24 text-ink md:px-16 md:py-32">
+          <div className="mx-auto grid max-w-7xl gap-14 md:grid-cols-12">
+            <div className="md:col-span-5">
+              <p className="eyebrow text-ember">Hours</p>
+              <h2 className="mt-6 font-display text-4xl font-black uppercase leading-none md:text-5xl">
+                Open every day
               </h2>
-              <p className="mt-6 max-w-sm leading-relaxed text-washi-dim">
-                Seven days of bold flavors and cozy evenings. Come hungry.
-              </p>
+              <div className="mt-8">
+                <OpenStatus />
+              </div>
             </div>
-            <dl className="divide-y divide-washi/10 border-y border-washi/10">
+            <dl className="divide-y divide-ink/15 border-y border-ink/15 md:col-span-6 md:col-start-7">
               {hours.map((rule) => (
-                <div key={rule.label} className="flex flex-wrap items-baseline justify-between gap-4 py-8">
-                  <dt className="font-serif text-2xl">{rule.label}</dt>
-                  <dd className="text-washi-dim">{rule.description}</dd>
+                <div key={rule.label} className="flex flex-wrap items-baseline justify-between gap-4 py-7">
+                  <dt className="text-lg font-medium uppercase tracking-wide">{rule.label}</dt>
+                  <dd className="text-ink/70">{rule.description}</dd>
                 </div>
               ))}
             </dl>
@@ -142,16 +196,16 @@ export default function Home() {
         </section>
 
         {/* Visit */}
-        <section id="visit" className="bg-washi px-6 py-28 text-sumi md:py-36">
-          <div className="mx-auto max-w-6xl">
-            <p className="text-xs uppercase tracking-[0.4em] text-clay">Visit &amp; reservations</p>
-            <h2 className="mt-5 max-w-3xl font-serif text-5xl font-light leading-tight md:text-6xl">
-              Find us in the lower lobby of The Federal Palace Hotel.
+        <section id="visit" className="bg-ink px-5 py-24 md:px-16 md:py-32">
+          <div className="mx-auto max-w-7xl">
+            <p className="eyebrow text-coral">Visit &amp; reservations</p>
+            <h2 className="mt-6 max-w-4xl font-display text-3xl font-black uppercase leading-tight md:text-5xl">
+              Lower lobby, The Federal Palace Hotel
             </h2>
-            <div className="mt-16 grid gap-12 border-t border-sumi/15 pt-12 md:grid-cols-3">
+            <div className="mt-16 grid gap-12 border-t border-cream/15 pt-12 md:grid-cols-3">
               <div>
-                <h3 className="text-xs uppercase tracking-[0.3em] text-sumi/60">Address</h3>
-                <address className="mt-4 font-serif text-2xl not-italic leading-snug">
+                <h3 className="eyebrow text-cream/60">Address</h3>
+                <address className="mt-4 text-lg not-italic leading-snug">
                   {address.line1}
                   <br />
                   {address.locality}, {address.city}
@@ -160,42 +214,42 @@ export default function Home() {
                   href={mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-block border-b border-clay text-sm text-clay hover:border-sumi hover:text-sumi"
+                  className="mt-5 inline-block text-sm uppercase tracking-[0.12em] underline underline-offset-4"
                 >
-                  Get directions ↗
+                  Get directions <span aria-hidden="true">↗</span>
                 </a>
               </div>
               <div>
-                <h3 className="text-xs uppercase tracking-[0.3em] text-sumi/60">Reservations</h3>
-                <a href={`tel:${phone.tel}`} className="mt-4 block font-serif text-3xl hover:text-clay">
+                <h3 className="eyebrow text-cream/60">Reservations</h3>
+                <a href={`tel:${phone.tel}`} className="mt-4 block font-display text-2xl font-black hover:text-coral">
                   {phone.display}
                 </a>
-                <p className="mt-3 text-sm text-sumi/70">Call ahead to book your table.</p>
+                <p className="mt-3 text-sm text-cream/70">Call ahead to book your table.</p>
               </div>
               <div>
-                <h3 className="text-xs uppercase tracking-[0.3em] text-sumi/60">Follow</h3>
+                <h3 className="eyebrow text-cream/60">Follow</h3>
                 <a
                   href={instagram.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 block font-serif text-3xl hover:text-clay"
+                  className="mt-4 block font-display text-2xl font-black hover:text-coral"
                 >
                   {instagram.handle}
                 </a>
-                <p className="mt-3 text-sm text-sumi/70">Menus, moments and what’s new on Instagram.</p>
+                <p className="mt-3 text-sm text-cream/70">Menus, moments and what’s new.</p>
               </div>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="px-6 py-12 text-sm text-washi-dim">
-        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 md:flex-row md:items-center">
+      <footer className="bg-ember px-5 py-8 md:px-16">
+        <div className="eyebrow mx-auto flex max-w-7xl flex-col justify-between gap-3 md:flex-row">
           <p>
-            <span lang="ja" className="font-jp text-kin">{restaurant.nameJapanese}</span>{" "}
+            <span lang="ja" className="font-jp normal-case tracking-normal">{restaurant.nameJapanese}</span>{" "}
             {restaurant.name} · {address.locality}, {address.city}
           </p>
-          <p className="font-serif text-base italic">Everything here is unforgettable.</p>
+          <p>Everything here is unforgettable.</p>
         </div>
       </footer>
     </>
