@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { PhotoFrame } from "@/components/PhotoFrame";
 import type { Dish } from "@/lib/menu";
@@ -17,6 +18,13 @@ export function FoodShowcase({ dishes }: { dishes: Dish[] }) {
         <p className="mt-4 max-w-[12rem] text-sm leading-snug tracking-wide text-cream/80">
           {active.notes.join(" / ")}
         </p>
+        {/* Desktop: full-menu button sits with the featured dish (phones show it at the end of the section) */}
+        <Link
+          href="/menu"
+          className="mt-8 hidden items-center justify-center rounded-full border border-cream/40 px-7 py-3.5 text-sm uppercase tracking-[0.12em] transition-colors hover:border-cream hover:bg-cream hover:text-ink md:inline-flex"
+        >
+          View full menu
+        </Link>
       </div>
 
       <div className="order-1 md:order-2 md:col-span-6 md:col-start-4">

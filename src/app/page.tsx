@@ -41,6 +41,10 @@ const jsonLd = {
   ],
 };
 
+/** Outlined pill button for dark sections. */
+const outlineButton =
+  "inline-flex items-center justify-center rounded-full border border-cream/40 px-7 py-3.5 text-sm uppercase tracking-[0.12em] transition-colors hover:border-cream hover:bg-cream hover:text-ink";
+
 const heroLabels = ["Bold flavors", "Cozy evenings", "Victoria Island", "Lagos"];
 
 function Hero() {
@@ -117,13 +121,10 @@ export default function Home() {
 
       <main className="flex-1">
         {/* First, the food */}
-        <section id="menu" className="bg-ink px-5 pb-28 pt-16 md:px-16 md:pb-36 md:pt-20">
+        <section id="menu" className="bg-ink px-5 pb-28 pt-20 md:px-16 md:pb-36 md:pt-28">
           <div className="mx-auto max-w-7xl">
             <div className="md:ml-[25%]">
-              <Link href="/menu" className="text-sm uppercase tracking-[0.12em] underline underline-offset-4">
-                Menu <span aria-hidden="true" className="ml-1 text-xs">↗</span>
-              </Link>
-              <h2 className="mt-14 font-display text-4xl font-black uppercase leading-none md:text-6xl">
+              <h2 className="font-display text-4xl font-black uppercase leading-none md:text-6xl">
                 First, the food
               </h2>
               <p className="mt-6 max-w-[17rem] text-sm leading-snug tracking-wide text-cream/80">
@@ -131,6 +132,12 @@ export default function Home() {
               </p>
             </div>
             <FoodShowcase dishes={featuredDishes} />
+            {/* Phones: menu button at the end of the section (desktop shows it beside the featured dish) */}
+            <div className="mt-14 md:hidden">
+              <Link href="/menu" className={outlineButton}>
+                View full menu
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -197,9 +204,9 @@ export default function Home() {
                   href={mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-block text-sm uppercase tracking-[0.12em] underline underline-offset-4"
+                  className={`mt-6 ${outlineButton}`}
                 >
-                  Get directions <span aria-hidden="true">↗</span>
+                  Get directions
                 </a>
               </div>
               <div>
