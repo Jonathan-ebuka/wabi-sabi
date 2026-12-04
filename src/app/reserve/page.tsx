@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ReservationFlow } from "@/components/ReservationFlow";
 import { PhoneIcon } from "@/components/Icons";
+import { SiteFooter } from "@/components/SiteFooter";
 import { TopBar } from "@/components/TopBar";
 import { hours, restaurant } from "@/lib/restaurant";
 
@@ -28,7 +29,7 @@ export default function ReservePage() {
         />
       </header>
 
-      <main className="mx-auto grid w-full max-w-7xl flex-1 gap-12 px-5 pb-36 pt-14 md:pb-20 md:px-16 md:pt-20 grid-cols-1 lg:grid-cols-12">
+      <main className="mx-auto grid w-full max-w-7xl flex-1 gap-12 px-5 pb-16 pt-14 md:pb-20 md:px-16 md:pt-20 grid-cols-1 lg:grid-cols-12">
         <aside className="min-w-0 lg:col-span-4" data-reveal>
           <h1 className="font-display text-5xl font-black uppercase leading-[0.95] md:text-7xl lg:text-5xl xl:text-6xl">
             Reserve a table
@@ -55,6 +56,8 @@ export default function ReservePage() {
           <ReservationFlow />
         </div>
       </main>
+
+      <SiteFooter />
     </div>
   );
 }

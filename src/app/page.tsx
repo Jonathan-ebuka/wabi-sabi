@@ -4,7 +4,7 @@ import { OpenStatus } from "@/components/OpenStatus";
 import { PhotoFrame } from "@/components/PhotoFrame";
 import { RotatingWords } from "@/components/RotatingWords";
 import { GiantWord } from "@/components/GiantWord";
-import { InkSpread } from "@/components/InkSpread";
+import { SiteFooter } from "@/components/SiteFooter";
 import { TopBar } from "@/components/TopBar";
 import { heroPhotos } from "@/lib/media";
 import { featuredDishes } from "@/lib/menu";
@@ -57,9 +57,7 @@ const smallOutlineButton =
 
 function Hero() {
   return (
-    <header className="relative isolate overflow-hidden bg-cream text-ember">
-      {/* Ink grows out of each letter of WABI as you scroll into the dark section below */}
-      <InkSpread />
+    <header className="relative overflow-hidden bg-cream text-ember">
       <TopBar />
 
       {/* Center portrait, overlapping the giant word */}
@@ -97,7 +95,7 @@ function Hero() {
       </div>
 
       {/* Giant word: its foot is cut off where the dark section begins */}
-      <h1 className="relative z-0 mt-1 md:mt-2" data-ink-source>
+      <h1 className="relative z-0 mt-1 md:mt-2">
         <span className="sr-only">
           {restaurant.name} ({restaurant.nameJapanese})
         </span>
@@ -154,7 +152,7 @@ export default function Home() {
 
         {/* Hours */}
         {/* Opening hours + Visit: two cards, side by side on larger screens */}
-        <section className="bg-cream px-5 pb-36 pt-20 md:px-16 md:py-28">
+        <section className="bg-cream px-5 py-20 md:px-16 md:py-28">
           <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2 md:gap-8" data-reveal-stagger>
             <article id="hours" className={card}>
               <div className="flex items-start justify-between gap-4">
@@ -224,6 +222,8 @@ export default function Home() {
           </div>
         </section>
       </main>
+
+      <SiteFooter />
     </>
   );
 }
