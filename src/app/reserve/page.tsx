@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ReservationFlow } from "@/components/ReservationFlow";
+import { TopBar } from "@/components/TopBar";
 import { hours, restaurant } from "@/lib/restaurant";
 
 export const metadata: Metadata = {
@@ -11,20 +11,21 @@ export const metadata: Metadata = {
 export default function ReservePage() {
   return (
     <div className="flex min-h-svh flex-col bg-cream text-ink">
-      <header className="flex items-center justify-between px-5 pt-5 md:px-16 md:pt-6">
-        <Link href="/" className="flex items-baseline gap-3">
-          <span lang="ja" className="font-jp text-xl text-ember">{restaurant.nameJapanese}</span>
-          <span className="font-display text-lg font-black uppercase">{restaurant.name}</span>
-        </Link>
-        <a
-          href={`tel:${restaurant.phone.tel}`}
-          className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.12em] text-ember underline underline-offset-4 md:text-sm"
-        >
-          Or call {restaurant.phone.display}
-        </a>
+      <header>
+        <TopBar
+          right={
+            <a
+              href={`tel:${restaurant.phone.tel}`}
+              className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] text-ember underline underline-offset-4 md:text-sm"
+            >
+              <span className="md:hidden">Call</span>
+              <span className="hidden md:inline">Or call {restaurant.phone.display}</span>
+            </a>
+          }
+        />
       </header>
 
-      <main className="mx-auto grid w-full max-w-7xl flex-1 gap-12 px-5 pb-36 pt-14 md:px-16 md:pt-20 lg:grid-cols-12">
+      <main className="mx-auto grid w-full max-w-7xl flex-1 gap-12 px-5 pb-36 pt-14 md:pb-20 md:px-16 md:pt-20 lg:grid-cols-12">
         <aside className="lg:col-span-4">
           <p className="eyebrow text-ember">Reservations</p>
           <h1 className="mt-5 font-display text-5xl font-black uppercase leading-[0.95] md:text-7xl lg:text-5xl xl:text-6xl">

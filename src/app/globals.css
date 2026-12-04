@@ -76,3 +76,94 @@ body {
     animation: none;
   }
 }
+
+/* ---- Preloader ------------------------------------------------------------ */
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.2s ease,
+    visibility 0s;
+}
+
+.preloader-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.5s ease,
+    visibility 0s linear 0.5s;
+}
+
+/* If JavaScript never runs, don't leave the page covered. */
+.preloader:not([data-ready]) {
+  animation: preloader-failsafe 0.5s ease 4s forwards;
+}
+
+@keyframes preloader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.mark-bar {
+  transform-box: fill-box;
+  /* Each bar draws in, the full mark holds, then all clear together and repeat. */
+  animation-duration: 1.6s;
+  animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
+.mark-bar-y {
+  transform-origin: top;
+  animation-name: bar-draw-y;
+}
+
+.mark-bar-x {
+  transform-origin: left;
+  animation-name: bar-draw-x;
+}
+
+@keyframes bar-draw-y {
+  0% {
+    transform: scaleY(0);
+  }
+  30%,
+  82% {
+    transform: none;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+@keyframes bar-draw-x {
+  0% {
+    transform: scaleX(0);
+  }
+  30%,
+  82% {
+    transform: none;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark-bar {
+    animation: none;
+  }
+}

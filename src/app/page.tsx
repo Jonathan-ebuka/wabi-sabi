@@ -4,6 +4,7 @@ import { OpenStatus } from "@/components/OpenStatus";
 import { PhotoFrame } from "@/components/PhotoFrame";
 import { GiantWord } from "@/components/GiantWord";
 import { SiteFooter } from "@/components/SiteFooter";
+import { TopBar } from "@/components/TopBar";
 import { heroPhotos } from "@/lib/media";
 import { featuredDishes } from "@/lib/menu";
 import { hours, mapsUrl, restaurant } from "@/lib/restaurant";
@@ -45,26 +46,17 @@ const heroLabels = ["Bold flavors", "Cozy evenings", "Victoria Island", "Lagos"]
 function Hero() {
   return (
     <header className="relative overflow-hidden bg-cream text-ember">
-      {/* Top bar */}
-      <div className="relative z-20 grid grid-cols-3 items-start px-5 pt-5 md:px-16 md:pt-6">
-        <PhotoFrame
-          photo={heroPhotos.small}
-          sizes="96px"
-          priority
-          className="relative size-14 md:size-21"
-          placeholderClassName="bg-gradient-to-br from-coral to-ember-deep"
-          placeholder={<span className="font-jp text-lg text-cream/90 md:text-2xl">侘</span>}
-        />
-        <span />
-        <a
-          href={instagram.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="justify-self-end whitespace-nowrap pt-1.5 text-[11px] font-medium uppercase tracking-[0.12em] underline underline-offset-4 md:text-base"
-        >
-          {instagram.handle}
-        </a>
-      </div>
+      <TopBar />
+
+      {/* Left photo square */}
+      <PhotoFrame
+        photo={heroPhotos.small}
+        sizes="96px"
+        priority
+        className="absolute left-16 top-[9vw] z-10 hidden size-[6.5vw] md:block"
+        placeholderClassName="bg-gradient-to-br from-coral to-ember-deep"
+        placeholder={<span className="font-jp text-2xl text-cream/90">侘</span>}
+      />
 
       {/* Center portrait, overlapping the giant word */}
       <PhotoFrame
@@ -89,7 +81,7 @@ function Hero() {
       />
 
       {/* Label row */}
-      <ul className="eyebrow relative z-0 mt-[32vw] text-[10px]! md:text-[0.6875rem]! flex justify-between px-5 md:mt-[14.5vw] md:px-16">
+      <ul className="eyebrow relative z-0 mt-[calc(32vw+2.5rem)] text-[10px]! md:text-[0.6875rem]! flex justify-between px-5 md:mt-[calc(14.5vw+3.5rem)] md:px-16">
         {heroLabels.map((label, i) => (
           <li
             key={label}

@@ -27,7 +27,8 @@ npm run lint
 | `src/lib/hours.ts` | "Open now" logic, evaluated in Lagos time (`Africa/Lagos`). |
 | `src/app/page.tsx` | The page: hero with the giant cropped "WABI", food showcase, mantra, hours, visit, footer. |
 | `src/app/menu/` | The full menu page: category jump links, priced list, dietary tags. |
-| `src/components/` | Bottom pill navigation (About · Menu · Book now), giant cropped word, dish switcher, photo frame, footer, open-status badge. |
+| `src/components/` | Top bar with the wordmark (`TopBar`, `Logo`), mobile pill navigation (Menu · Book now), page preloader with the bars mark, giant cropped word, dish switcher, photo frame, footer, open-status badge. |
+| `public/logo-wordmark.svg`, `public/logo-mark.svg` | Standalone logo files (vector, transparent background). |
 | `src/app/globals.css` | Palette (cream, ink, ember red, coral) and the ceramic-plate placeholder. |
 
 ## Reservations

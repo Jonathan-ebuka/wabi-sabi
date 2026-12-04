@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GiantWord } from "@/components/GiantWord";
 import { SiteFooter } from "@/components/SiteFooter";
+import { TopBar } from "@/components/TopBar";
 import { type DietaryTag, dietaryLabels, formatPrice, isSampleMenu, menuSections } from "@/lib/menu";
 import { restaurant } from "@/lib/restaurant";
 
@@ -27,20 +28,7 @@ export default function MenuPage() {
   return (
     <>
       <header className="overflow-hidden bg-cream text-ember">
-        <div className="flex items-start justify-between px-5 pt-5 md:px-16 md:pt-6">
-          <Link href="/" className="flex items-baseline gap-3">
-            <span lang="ja" className="font-jp text-xl">{restaurant.nameJapanese}</span>
-            <span className="font-display text-lg font-black uppercase text-ink">{restaurant.name}</span>
-          </Link>
-          <a
-            href={restaurant.instagram.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="whitespace-nowrap pt-1 text-[11px] font-medium uppercase tracking-[0.12em] underline underline-offset-4 md:text-base"
-          >
-            {restaurant.instagram.handle}
-          </a>
-        </div>
+        <TopBar />
         <div className="eyebrow mt-[18vw] flex justify-between px-5 md:mt-[10vw] md:px-16">
           <span>First, the food</span>
           <span className="hidden md:inline">A changing selection</span>
