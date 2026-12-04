@@ -79,7 +79,13 @@ function Hero() {
 
       {/* Labels above WABI: all four on desktop; on phones one that alternates */}
       <div className="eyebrow relative z-0 mt-[calc(40vw+2.5rem)] px-5 text-[10px]! md:mt-[calc(19.5vw+3.5rem)] md:px-16 md:text-[0.6875rem]!">
-        <RotatingWords words={heroLabels.slice(0, 2)} className="md:hidden" />
+        <RotatingWords
+          phrases={[
+            ["Bold", "Flavors"],
+            ["Cozy", "Evenings"],
+          ]}
+          className="md:hidden"
+        />
         <ul className="hidden justify-between md:flex">
           {heroLabels.map((label, i) => (
             <li key={label} className={`${i === 1 ? "mr-auto ml-[12vw]" : ""} ${i === 2 ? "mr-[8vw]" : ""}`}>
