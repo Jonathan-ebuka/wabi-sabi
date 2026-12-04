@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { submitReservation } from "@/app/reserve/actions";
 import { BookingCalendar } from "@/components/BookingCalendar";
 import { restaurant } from "@/lib/restaurant";
@@ -55,13 +55,56 @@ function groupSlots(slots: string[]) {
   return groups.filter((g) => g.slots.length > 0);
 }
 
+/** Booking in progress, kept for this browser tab so a refresh doesn't lose it. */
+const PROGRESS_KEY = "wabisabi:reservation";
+
+type Progress = {
+  step: Step;
+  partySize: number | null;
+  date: string | null;
+  time: string | null;
+  details: typeof emptyDetails;
+};
+
+/** Saved progress, with any date or time that is no longer bookable dropped. */
+function readProgress(): Progress | null {
+  try {
+    const raw = sessionStorage.getItem(PROGRESS_KEY);
+    if (!raw) return null;
+    const p = JSON.parse(raw) as Partial<Progress>;
+    const partySize =
+      typeof p.partySize === "number" && p.partySize >= bookingRules.minParty && p.partySize <= bookingRules.maxPartyOnline
+        ? p.partySize
+        : null;
+    const date = typeof p.date === "string" && bookableDates().includes(p.date) && timeSlots(p.date).length > 0 ? p.date : null;
+    const time = date && typeof p.time === "string" && timeSlots(date).includes(p.time) ? p.time : null;
+    const details = { ...emptyDetails };
+    for (const key of Object.keys(emptyDetails) as (keyof typeof emptyDetails)[]) {
+      if (typeof p.details?.[key] === "string") details[key] = p.details[key];
+    }
+    // Never resume past the first step that still needs an answer.
+    const furthest: Step = partySize === null ? 0 : date === null ? 1 : time === null ? 2 : 4;
+    const step = Math.min(typeof p.step === "number" ? p.step : 0, furthest) as Step;
+    return { step, partySize, date, time, details };
+  } catch {
+    return null;
+  }
+}
+
 export function ReservationFlow() {
+  // Saved progress lives in the browser, so it is read once the page is running
+  // there; the flow then remounts with it (identical if nothing was saved).
   const isClient = useIsClient();
-  const [step, setStep] = useState<Step>(0);
-  const [partySize, setPartySize] = useState<number | null>(null);
-  const [date, setDate] = useState<string | null>(null);
-  const [time, setTime] = useState<string | null>(null);
-  const [details, setDetails] = useState(emptyDetails);
+  return <Flow key={isClient ? "browser" : "server"} saved={isClient ? readProgress() : null} />;
+}
+
+function Flow({ saved }: { saved: Progress | null }) {
+  const isClient = useIsClient();
+  const [step, setStep] = useState<Step>(saved?.step ?? 0);
+  const [partySize, setPartySize] = useState<number | null>(saved?.partySize ?? null);
+  const [date, setDate] = useState<string | null>(saved?.date ?? null);
+  const [time, setTime] = useState<string | null>(saved?.time ?? null);
+  const [details, setDetails] = useState(saved?.details ?? emptyDetails);
   const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formMessage, setFormMessage] = useState<string | null>(null);
@@ -80,6 +123,15 @@ export function ReservationFlow() {
   const slots = useMemo(() => (isClient && date ? timeSlots(date) : []), [isClient, date]);
 
   const furthestStep: Step = partySize === null ? 0 : date === null ? 1 : time === null ? 2 : 3;
+
+  // Keep the booking in progress for this tab; forget it once the request is sent.
+  useEffect(() => {
+    if (!isClient) return;
+    try {
+      if (done) sessionStorage.removeItem(PROGRESS_KEY);
+      else sessionStorage.setItem(PROGRESS_KEY, JSON.stringify({ step, partySize, date, time, details }));
+    } catch {}
+  }, [isClient, done, step, partySize, date, time, details]);
 
   const goTo = (s: Step) => {
     setStep(s);
