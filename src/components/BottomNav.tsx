@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-/** Floating pill with Menu and Book now, pinned to the bottom of the screen on phones only. */
+/** Floating pill with Menu and Reserve, pinned to the bottom of the screen on phones only. */
 export function BottomNav() {
   const pathname = usePathname();
   const onMenu = pathname.startsWith("/menu");
@@ -35,7 +35,7 @@ export function BottomNav() {
               booking ? "bg-ember" : "bg-white/12 hover:bg-white/20"
             }`}
           >
-            Book now
+            Reserve
             <span aria-hidden="true" className="text-lg leading-none">
               +
             </span>
