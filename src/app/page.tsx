@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FoodShowcase } from "@/components/FoodShowcase";
 import { OpenStatus } from "@/components/OpenStatus";
 import { PhotoFrame } from "@/components/PhotoFrame";
+import { RotatingWords } from "@/components/RotatingWords";
 import { GiantWord } from "@/components/GiantWord";
 import { TopBar } from "@/components/TopBar";
 import { heroPhotos } from "@/lib/media";
@@ -48,6 +49,8 @@ const outlineButton =
 const card =
   "flex flex-col bg-ink p-7 text-cream shadow-[0_24px_60px_rgb(18_8_9/0.18)] md:p-9";
 
+const heroLabels = ["Bold flavors", "Cozy evenings", "Victoria Island", "Lagos"];
+
 const smallOutlineButton =
   "inline-flex items-center justify-center rounded-full border border-cream/40 px-5 py-2.5 text-xs uppercase tracking-[0.12em] transition-colors hover:border-cream hover:bg-cream hover:text-ink";
 
@@ -57,17 +60,6 @@ function Hero() {
       {/* Ink from WABI spreads over the cream as you scroll into the dark section below */}
       <div aria-hidden="true" data-ink-spread className="ink-spread pointer-events-none absolute inset-0 -z-10 bg-ink" />
       <TopBar />
-
-      {/* Left photo square */}
-      <PhotoFrame
-        photo={heroPhotos.small}
-        sizes="96px"
-        priority
-        className="absolute left-16 top-[14vw] z-10 hidden size-[6.5vw] md:block"
-        data-parallax="0.6"
-        placeholderClassName="bg-gradient-to-br from-coral to-ember-deep"
-        placeholder={<span className="font-jp text-2xl text-cream/90">侘</span>}
-      />
 
       {/* Center portrait, overlapping the giant word */}
       <PhotoFrame
@@ -85,17 +77,20 @@ function Hero() {
         }
       />
 
-      {/* Right detail square */}
-      <PhotoFrame
-        photo={heroPhotos.detail}
-        sizes="96px"
-        className="absolute right-16 top-[17.5vw] z-10 hidden size-[6.5vw] md:block"
-        data-parallax="1"
-        placeholderClassName="bg-gradient-to-tr from-coral via-[#f08a6a] to-coral"
-      />
+      {/* Labels above WABI: all four on desktop; on phones one that alternates */}
+      <div className="eyebrow relative z-0 mt-[calc(40vw+2.5rem)] px-5 text-[10px]! md:mt-[calc(19.5vw+3.5rem)] md:px-16 md:text-[0.6875rem]!">
+        <RotatingWords words={heroLabels.slice(0, 2)} className="md:hidden" />
+        <ul className="hidden justify-between md:flex">
+          {heroLabels.map((label, i) => (
+            <li key={label} className={`${i === 1 ? "mr-auto ml-[12vw]" : ""} ${i === 2 ? "mr-[8vw]" : ""}`}>
+              {label}
+            </li>
+          ))}
+        </ul>
+      </div>
 
       {/* Giant word: its foot is cut off where the dark section begins */}
-      <h1 className="relative z-0 mt-[calc(40vw+2.5rem+19px)] md:mt-[calc(19.5vw+3.5rem+24.5px)]">
+      <h1 className="relative z-0 mt-1 md:mt-2">
         <span className="sr-only">
           {restaurant.name} ({restaurant.nameJapanese})
         </span>
