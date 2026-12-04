@@ -8,6 +8,8 @@ import { useEffect } from "react";
 import { getLenis, prefersReducedMotion, setLenis } from "@/lib/smooth-scroll";
 
 gsap.registerPlugin(ScrollTrigger);
+// Phones resize the viewport as the address bar shows and hides; re-measuring then makes the page jump.
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 /**
  * Smooth scrolling (Lenis) and scroll-driven animation (GSAP ScrollTrigger),

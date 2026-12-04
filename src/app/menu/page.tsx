@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GiantWord } from "@/components/GiantWord";
-import { SiteFooter } from "@/components/SiteFooter";
 import { TopBar } from "@/components/TopBar";
 import { type DietaryTag, dietaryLabels, formatPrice, menuSections } from "@/lib/menu";
 import { restaurant } from "@/lib/restaurant";
@@ -52,7 +51,7 @@ export default function MenuPage() {
           </ul>
         </nav>
 
-        <div className="mx-auto max-w-7xl px-5 pb-24 pt-16 md:px-16 md:pt-24">
+        <div className="mx-auto max-w-7xl px-5 pb-36 pt-16 md:px-16 md:pb-24 md:pt-24">
 
           <div className="space-y-20 md:space-y-28">
             {menuSections.map((section) => (
@@ -116,8 +115,6 @@ export default function MenuPage() {
           </div>
         </div>
       </main>
-
-      <SiteFooter />
     </>
   );
 }

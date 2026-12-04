@@ -3,7 +3,6 @@ import { FoodShowcase } from "@/components/FoodShowcase";
 import { OpenStatus } from "@/components/OpenStatus";
 import { PhotoFrame } from "@/components/PhotoFrame";
 import { GiantWord } from "@/components/GiantWord";
-import { SiteFooter } from "@/components/SiteFooter";
 import { TopBar } from "@/components/TopBar";
 import { heroPhotos } from "@/lib/media";
 import { featuredDishes } from "@/lib/menu";
@@ -115,7 +114,7 @@ export default function Home() {
 
       <main className="flex-1">
         {/* First, the food */}
-        <section id="menu" className="bg-ink px-5 pb-28 pt-20 md:px-16 md:pb-36 md:pt-28">
+        <section id="menu" className="overflow-x-clip bg-ink px-5 pb-28 pt-20 md:px-16 md:pb-36 md:pt-28">
           <div className="mx-auto max-w-7xl">
             <div className="md:ml-[25%]" data-reveal>
               <h2 className="font-display text-4xl font-black uppercase leading-none md:text-6xl">
@@ -150,7 +149,7 @@ export default function Home() {
 
         {/* Hours */}
         {/* Opening hours + Visit: two cards, side by side on larger screens */}
-        <section className="bg-cream px-5 py-20 md:px-16 md:py-28">
+        <section className="bg-cream px-5 pb-36 pt-20 md:px-16 md:py-28">
           <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2 md:gap-8" data-reveal-stagger>
             <article id="hours" className={card}>
               <div className="flex items-start justify-between gap-4">
@@ -226,8 +225,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-
-      <SiteFooter />
     </>
   );
 }
