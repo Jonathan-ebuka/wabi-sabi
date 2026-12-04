@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ReservationFlow } from "@/components/ReservationFlow";
+import { PhoneIcon } from "@/components/Icons";
 import { TopBar } from "@/components/TopBar";
 import { hours, restaurant } from "@/lib/restaurant";
 
@@ -13,20 +14,22 @@ export default function ReservePage() {
     <div className="flex min-h-svh flex-col bg-cream text-ink">
       <header>
         <TopBar
+          hideAboutOnMobile
           right={
             <a
               href={`tel:${restaurant.phone.tel}`}
-              className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] text-ember underline underline-offset-4 md:text-sm"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-ember px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] text-ember transition-colors hover:bg-ember hover:text-cream md:text-xs"
             >
+              <PhoneIcon className="size-3.5" />
               <span className="md:hidden">Call</span>
-              <span className="hidden md:inline">Or call {restaurant.phone.display}</span>
+              <span className="hidden md:inline">Call {restaurant.phone.display}</span>
             </a>
           }
         />
       </header>
 
-      <main className="mx-auto grid w-full max-w-7xl flex-1 gap-12 px-5 pb-36 pt-14 md:pb-20 md:px-16 md:pt-20 lg:grid-cols-12">
-        <aside className="lg:col-span-4">
+      <main className="mx-auto grid w-full max-w-7xl flex-1 gap-12 px-5 pb-36 pt-14 md:pb-20 md:px-16 md:pt-20 grid-cols-1 lg:grid-cols-12">
+        <aside className="min-w-0 lg:col-span-4">
           <p className="eyebrow text-ember">Reservations</p>
           <h1 className="mt-5 font-display text-5xl font-black uppercase leading-[0.95] md:text-7xl lg:text-5xl xl:text-6xl">
             Reserve a table
@@ -49,7 +52,7 @@ export default function ReservePage() {
             </div>
           </dl>
         </aside>
-        <div className="lg:col-span-8">
+        <div className="min-w-0 lg:col-span-8">
           <ReservationFlow />
         </div>
       </main>

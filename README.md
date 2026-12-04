@@ -22,7 +22,7 @@ npm run lint
 | `src/lib/restaurant.ts` | Restaurant details: name, address, phone, Instagram, hours, taglines. |
 | `src/lib/menu.ts` | **Placeholder** dishes: `featuredDishes` (homepage showcase) and `menuSections` (the `/menu` page). Replace with the real menu and set `isSampleMenu = false` to remove the "sample menu" notice. |
 | `src/lib/media.ts` | Hero photo slots. Put photos in `public/images/` and set each `src`. |
-| `src/lib/reservations.ts` | Booking rules (party size, 30-day window, 30-min slots, 1-hour lead time), validation, WhatsApp message. |
+| `src/lib/reservations.ts` | Booking rules (party size, 2-month window, 30-min slots, 1-hour lead time), validation, WhatsApp message. |
 | `src/app/reserve/` | The `/reserve` page and the server action that emails each request. |
 | `src/lib/hours.ts` | "Open now" logic, evaluated in Lagos time (`Africa/Lagos`). |
 | `src/app/page.tsx` | The page: hero with the giant cropped "WABI", food showcase, mantra, hours, visit, footer. |

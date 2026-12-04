@@ -10,7 +10,14 @@ const linkClass =
  *   floating pill at the bottom of the screen.
  * - Larger screens: About and Menu on the left, wordmark centred, Reserve on the right.
  */
-export function TopBar({ right }: { right?: React.ReactNode }) {
+export function TopBar({
+  right,
+  hideAboutOnMobile = false,
+}: {
+  right?: React.ReactNode;
+  /** Hide the About link on phones (used on the reservation page, where Call takes its place). */
+  hideAboutOnMobile?: boolean;
+}) {
   return (
     <div className="relative z-20 flex items-center gap-6 px-5 pt-6 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 md:px-16 md:pt-8">
       {/* Phones: logo top-left. Larger screens: centred. */}
@@ -19,7 +26,7 @@ export function TopBar({ right }: { right?: React.ReactNode }) {
       </Link>
       {/* Phones: About top-right. Larger screens: About and Menu on the left. */}
       <nav aria-label="Primary" className="ml-auto flex gap-8 md:order-1 md:ml-0">
-        <Link href="/#about" className={linkClass}>
+        <Link href="/#about" className={`${linkClass} ${hideAboutOnMobile ? "hidden md:inline" : ""}`}>
           About
         </Link>
         <Link href="/menu" className={`${linkClass} hidden md:inline`}>

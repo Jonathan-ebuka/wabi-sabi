@@ -8,8 +8,8 @@ export const bookingRules = {
   minParty: 1,
   /** Larger groups are asked to call. */
   maxPartyOnline: 8,
-  /** How many days ahead guests can book, including today. */
-  windowDays: 30,
+  /** How far ahead guests can book: from today to the same date this many months later. */
+  windowMonths: 2,
   slotMinutes: 30,
   /** Earliest bookable time today, counted from now. */
   leadMinutes: 60,
@@ -69,10 +69,22 @@ function addDays(date: string, days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-/** The dates guests can choose from, starting today (Lagos). */
+/** Same day-of-month `months` later, clamped to the end of shorter months (e.g. 31 Dec → 28 Feb). */
+function addMonths(date: string, months: number): string {
+  const [y, m, d] = date.split("-").map(Number);
+  const target = new Date(Date.UTC(y, m - 1 + months, 1));
+  const lastDay = new Date(Date.UTC(target.getUTCFullYear(), target.getUTCMonth() + 1, 0)).getUTCDate();
+  target.setUTCDate(Math.min(d, lastDay));
+  return target.toISOString().slice(0, 10);
+}
+
+/** The dates guests can choose from: today (Lagos) through the end of the booking window. */
 export function bookableDates(now: Date = new Date()): string[] {
-  const { date } = lagosToday(now);
-  return Array.from({ length: bookingRules.windowDays }, (_, i) => addDays(date, i));
+  const { date: today } = lagosToday(now);
+  const last = addMonths(today, bookingRules.windowMonths);
+  const dates: string[] = [];
+  for (let d = today; d <= last; d = addDays(d, 1)) dates.push(d);
+  return dates;
 }
 
 /** Available table times for a date, honouring opening hours and the lead time for today. */
@@ -132,7 +144,7 @@ export function validateReservation(r: ReservationInput, now: Date = new Date())
   if (!Number.isInteger(r.partySize) || r.partySize < bookingRules.minParty || r.partySize > bookingRules.maxPartyOnline) {
     errors.partySize = `Choose between ${bookingRules.minParty} and ${bookingRules.maxPartyOnline} guests.`;
   }
-  if (!bookableDates(now).includes(r.date)) errors.date = "Choose a date within the next 30 days.";
+  if (!bookableDates(now).includes(r.date)) errors.date = `Choose a date within the next ${bookingRules.windowMonths} months.`;
   else if (!timeSlots(r.date, now).includes(r.time)) errors.time = "That time is no longer available. Choose another.";
 
   if (r.name.trim().length < 2) errors.name = "Enter your name.";

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { submitReservation } from "@/app/reserve/actions";
+import { BookingCalendar } from "@/components/BookingCalendar";
 import { restaurant } from "@/lib/restaurant";
 import {
   type FieldErrors,
@@ -75,6 +76,13 @@ export function ReservationFlow() {
   const goTo = (s: Step) => {
     setStep(s);
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const chooseDate = (d: string) => {
+    if (d !== date) setTime(null);
+    setDate(d);
+    setErrors({});
+    goTo(2);
   };
 
   const buildReservation = (reference: string): ReservationInput => ({
@@ -193,31 +201,41 @@ export function ReservationFlow() {
             {!isClient ? (
               <p className="text-ink/60">Loading dates…</p>
             ) : (
-              <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-7">
-                {dates.map((d, i) => {
-                  const { weekday, day, month } = formatDateParts(d);
-                  const available = timeSlots(d).length > 0;
-                  return (
-                    <ChoiceButton
-                      key={d}
-                      selected={date === d}
-                      disabled={!available}
-                      aria-label={`${formatDateLong(d)}${available ? "" : " (fully past for today)"}`}
-                      onClick={() => {
-                        setDate(d);
-                        setTime(null);
-                        setErrors({});
-                        goTo(2);
-                      }}
-                      className="flex flex-col items-center py-4"
-                    >
-                      <span className="eyebrow">{i === 0 ? "Today" : weekday}</span>
-                      <span className="mt-1 font-display text-3xl font-black">{day}</span>
-                      <span className="eyebrow opacity-70">{month}</span>
-                    </ChoiceButton>
-                  );
-                })}
-              </div>
+              <>
+                <h3 className="eyebrow text-ink/60">This week</h3>
+                <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-7 sm:gap-3">
+                  {dates.slice(0, 7).map((d, i) => {
+                    const { weekday, day, month } = formatDateParts(d);
+                    const available = timeSlots(d).length > 0;
+                    return (
+                      <ChoiceButton
+                        key={d}
+                        selected={date === d}
+                        disabled={!available}
+                        aria-label={`${formatDateLong(d)}${available ? "" : " (no more tables today)"}`}
+                        onClick={() => chooseDate(d)}
+                        className="flex flex-col items-center py-3 sm:py-4"
+                      >
+                        <span className="eyebrow">{i === 0 ? "Today" : weekday}</span>
+                        <span className="mt-1 font-display text-2xl font-black sm:text-3xl">{day}</span>
+                        <span className="eyebrow opacity-70">{month}</span>
+                      </ChoiceButton>
+                    );
+                  })}
+                </div>
+
+                <h3 className="eyebrow mt-10 text-ink/60">
+                  Booking ahead? Choose any date in the next {bookingRules.windowMonths} months
+                </h3>
+                <div className="mt-3">
+                  <BookingCalendar
+                    dates={dates}
+                    isAvailable={(d) => timeSlots(d).length > 0}
+                    selected={date}
+                    onSelect={chooseDate}
+                  />
+                </div>
+              </>
             )}
           </StepPanel>
         )}
@@ -347,16 +365,15 @@ export function ReservationFlow() {
           <StepPanel title="Review & send">
             <SummaryList
               rows={[
-                ["Guests", `${partySize} ${partySize === 1 ? "guest" : "guests"}`, 0],
-                ["Date", formatDateLong(date), 1],
-                ["Time", formatTime(time), 2],
-                ["Name", details.name, 3],
-                ["Phone", details.phone, 3],
-                ...(details.email ? ([["Email", details.email, 3]] as const) : []),
-                ...(details.occasion ? ([["Occasion", details.occasion, 3]] as const) : []),
-                ...(details.notes ? ([["Notes", details.notes, 3]] as const) : []),
+                ["Guests", `${partySize} ${partySize === 1 ? "guest" : "guests"}`],
+                ["Date", formatDateLong(date)],
+                ["Time", formatTime(time)],
+                ["Name", details.name],
+                ["Phone", details.phone],
+                ...(details.email ? ([["Email", details.email]] as const) : []),
+                ...(details.occasion ? ([["Occasion", details.occasion]] as const) : []),
+                ...(details.notes ? ([["Notes", details.notes]] as const) : []),
               ]}
-              onEdit={(s) => goTo(s)}
             />
             <p className="mt-8 max-w-xl text-sm leading-relaxed text-ink/70">
               When you send, your request goes straight to our reservations team and WhatsApp opens with your
@@ -368,15 +385,30 @@ export function ReservationFlow() {
                 {formMessage}
               </p>
             )}
-            <div className="mt-8">
+            <div className="mt-8 flex items-center gap-3">
               <PrimaryButton type="button" onClick={handleSubmit} disabled={pending}>
-                {pending ? "Sending…" : "Send reservation request"}
+                {pending ? (
+                  "Sending…"
+                ) : (
+                  <>
+                    <span className="sm:hidden">Send request</span>
+                    <span className="hidden sm:inline">Send reservation request</span>
+                  </>
+                )}
               </PrimaryButton>
+              <button
+                type="button"
+                onClick={() => goTo(0)}
+                disabled={pending}
+                className="shrink-0 rounded-full border border-ink/25 px-5 py-3 text-xs uppercase tracking-[0.12em] transition-colors hover:border-ink disabled:opacity-50"
+              >
+                Edit
+              </button>
             </div>
           </StepPanel>
         )}
 
-        {step > 0 && !pending && (
+        {step > 0 && step < 4 && !pending && (
           <button
             type="button"
             onClick={() => goTo((step - 1) as Step)}
@@ -528,29 +560,13 @@ function Field({
   );
 }
 
-function SummaryList({
-  rows,
-  onEdit,
-}: {
-  rows: readonly (readonly [string, string, number])[];
-  onEdit: (step: Step) => void;
-}) {
+function SummaryList({ rows }: { rows: readonly (readonly [string, string])[] }) {
   return (
     <dl className="max-w-2xl divide-y divide-ink/15 border-y border-ink/15">
-      {rows.map(([label, value, s]) => (
-        <div key={label} className="grid grid-cols-[7rem_1fr_auto] items-baseline gap-4 py-4">
+      {rows.map(([label, value]) => (
+        <div key={label} className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-baseline gap-4 py-4 sm:grid-cols-[7rem_minmax(0,1fr)]">
           <dt className="eyebrow text-ink/60">{label}</dt>
-          <dd className="break-words text-lg">{value}</dd>
-          <dd>
-            <button
-              type="button"
-              onClick={() => onEdit(s as Step)}
-              className="eyebrow text-ember underline underline-offset-4"
-              aria-label={`Edit ${label.toLowerCase()}`}
-            >
-              Edit
-            </button>
-          </dd>
+          <dd className="text-base [overflow-wrap:anywhere] sm:text-lg">{value}</dd>
         </div>
       ))}
     </dl>
