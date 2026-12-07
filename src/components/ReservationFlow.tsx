@@ -20,7 +20,6 @@ import {
   whatsappUrl,
 } from "@/lib/reservations";
 
-const steps = ["Guests", "Date", "Time", "Details", "Review"] as const;
 type Step = 0 | 1 | 2 | 3 | 4;
 
 /** Which step a field lives on, so an error can send the guest back to it. */
@@ -122,7 +121,6 @@ function Flow({ saved }: { saved: Progress | null }) {
   const dates = useMemo(() => (isClient ? bookableDates() : []), [isClient]);
   const slots = useMemo(() => (isClient && date ? timeSlots(date) : []), [isClient, date]);
 
-  const furthestStep: Step = partySize === null ? 0 : date === null ? 1 : time === null ? 2 : 3;
 
   // Keep the booking in progress for this tab; forget it once the request is sent.
   useEffect(() => {
@@ -228,35 +226,8 @@ function Flow({ saved }: { saved: Progress | null }) {
 
   return (
     <div>
-      {/* Step indicator */}
-      <ol className="grid grid-cols-5 gap-2 border-b border-ink/15 pb-6" aria-label="Booking steps">
-        {steps.map((label, i) => {
-          const reachable = i <= Math.max(furthestStep, step);
-          const current = i === step;
-          return (
-            <li key={label}>
-              <button
-                type="button"
-                disabled={!reachable || pending || (editing && i === 4)}
-                onClick={() => {
-                  if (editing) cancelEditing();
-                  goTo(i as Step);
-                }}
-                aria-current={current ? "step" : undefined}
-                className={`w-full text-left transition-opacity disabled:cursor-default ${
-                  current ? "text-ember" : reachable ? "text-ink hover:opacity-70" : "text-ink/30"
-                }`}
-              >
-                <span className="block font-display text-lg font-black md:text-2xl">0{i + 1}</span>
-                <span className="eyebrow mt-1 hidden sm:block">{label}</span>
-                <span className={`mt-3 block h-0.5 ${current ? "bg-ember" : reachable ? "bg-ink/40" : "bg-ink/10"}`} />
-              </button>
-            </li>
-          );
-        })}
-      </ol>
 
-      <div className="py-10 md:py-14">
+      <div className="pb-10 md:pb-14">
         {step === 0 && (
           <StepPanel title="How many guests?">
             <div className="grid grid-cols-4 gap-3 sm:grid-cols-8">
@@ -290,8 +261,9 @@ function Flow({ saved }: { saved: Progress | null }) {
               <p className="text-ink/60">Loading dates…</p>
             ) : (
               <>
-                <h3 className="eyebrow text-ink/60">This week</h3>
-                <div className="mt-3 grid grid-cols-4 gap-2 sm:grid-cols-7 sm:gap-3">
+                {/* Phones show the month calendar only (it marks today); larger screens also get a quick "this week" row */}
+                <h3 className="eyebrow hidden text-ink/60 sm:block">This week</h3>
+                <div className="mt-3 hidden grid-cols-7 gap-3 sm:grid">
                   {dates.slice(0, 7).map((d, i) => {
                     const { weekday, day, month } = formatDateParts(d);
                     const available = timeSlots(d).length > 0;
@@ -302,20 +274,20 @@ function Flow({ saved }: { saved: Progress | null }) {
                         disabled={!available}
                         aria-label={`${formatDateLong(d)}${available ? "" : " (no more tables today)"}`}
                         onClick={() => chooseDate(d)}
-                        className="flex flex-col items-center py-3 sm:py-4"
+                        className="flex flex-col items-center py-2.5"
                       >
                         <span className="eyebrow">{i === 0 ? "Today" : weekday}</span>
-                        <span className="mt-1 font-display text-2xl font-black sm:text-3xl">{day}</span>
+                        <span className="font-display text-2xl font-black">{day}</span>
                         <span className="eyebrow opacity-70">{month}</span>
                       </ChoiceButton>
                     );
                   })}
                 </div>
 
-                <h3 className="eyebrow mt-10 text-ink/60">
+                <h3 className="eyebrow hidden text-ink/60 sm:mt-6 sm:block">
                   Booking ahead? Choose any date in the next {bookingRules.windowMonths} months
                 </h3>
-                <div className="mt-3">
+                <div className="sm:mt-3">
                   <BookingCalendar
                     dates={dates}
                     isAvailable={(d) => timeSlots(d).length > 0}
@@ -697,7 +669,7 @@ function StepPanel({
 }) {
   return (
     <section className="rise" aria-labelledby="step-title">
-      <h2 id="step-title" className="font-display text-3xl font-black uppercase leading-none md:text-5xl">
+      <h2 id="step-title" className="font-display text-2xl font-black uppercase leading-none md:text-4xl">
         {title}
       </h2>
       {subtitle && <p className="mt-3 text-ink/70">{subtitle}</p>}
@@ -706,7 +678,7 @@ function StepPanel({
           {error}
         </p>
       )}
-      <div className="mt-8 md:mt-10">{children}</div>
+      <div className="mt-5 md:mt-8">{children}</div>
     </section>
   );
 }

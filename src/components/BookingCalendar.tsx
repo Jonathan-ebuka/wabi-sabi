@@ -77,7 +77,7 @@ export function BookingCalendar({ dates, isAvailable, selected, onSelect }: Prop
         </button>
       </div>
 
-      <div className="mt-4 grid grid-cols-7 text-center" aria-hidden="true">
+      <div className="mt-3 grid grid-cols-7 text-center" aria-hidden="true">
         {WEEKDAYS.map((d) => (
           <span key={d} className="eyebrow py-1 text-ink/50">
             {d.slice(0, 2)}
@@ -101,7 +101,7 @@ export function BookingCalendar({ dates, isAvailable, selected, onSelect }: Prop
               onClick={() => onSelect(d)}
               aria-pressed={isSelected}
               aria-label={`${formatDateLong(d)}${bookable ? "" : ", unavailable"}`}
-              className={`relative aspect-square text-sm font-medium tabular-nums transition-colors disabled:cursor-default disabled:text-ink/20 ${
+              className={`relative h-9 text-sm font-medium md:h-10 tabular-nums transition-colors disabled:cursor-default disabled:text-ink/20 ${
                 isSelected
                   ? "bg-ember text-cream"
                   : "text-ink enabled:hover:bg-ink enabled:hover:text-cream"
@@ -111,7 +111,7 @@ export function BookingCalendar({ dates, isAvailable, selected, onSelect }: Prop
               {isToday && (
                 <span
                   aria-hidden="true"
-                  className={`absolute bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full ${
+                  className={`absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full ${
                     isSelected ? "bg-cream" : "bg-ember"
                   }`}
                 />
