@@ -17,7 +17,7 @@ import { type DietaryTag, type MenuItem, type MenuSection, menuSections as sampl
 export const FLAIR_LISTS = {
   /** One entry per dish. */
   menuItems: "menu-items",
-  /** Optional: one entry per menu section, for the order and the short notes. */
+  /** One entry per menu section (title, note); dishes point to these. */
   menuSections: "menu-sections",
 } as const;
 
@@ -31,8 +31,8 @@ export type FlairMenuItem = {
   description?: string;
   /** Price in naira. */
   price?: number;
-  /** The section the dish is listed under, e.g. "Mains" (matches a section's title or slug). */
-  section?: string;
+  /** Reference to a "menu-sections" entry: Flair returns that entry's id. */
+  section?: string | { id: string } | null;
   /** Any of: V / Vegetarian, VG / Vegan, GF / Gluten-free, Spicy. */
   tags?: string[] | string;
   photo?: FlairImage | null;
@@ -41,7 +41,6 @@ export type FlairMenuItem = {
 /** Fields of a "menu-sections" entry in Flair. */
 export type FlairMenuSection = {
   title: string;
-  slug?: string;
   note?: string;
 };
 
@@ -97,29 +96,31 @@ function toMenuItem(entry: FlairEntry<FlairMenuItem>): MenuItem {
   };
 }
 
-/** Groups Flair's dishes into sections, in the order set in Flair. */
+/**
+ * Groups Flair's dishes under their sections. Each dish's "section" field holds
+ * the id of a "menu-sections" entry; both lists keep the order set in Flair.
+ */
 function toSections(items: FlairEntry<FlairMenuItem>[], sections: FlairEntry<FlairMenuSection>[]): MenuSection[] {
-  const result: MenuSection[] = sections.map((s) => ({
-    id: s.slug || slugify(s.title),
-    title: s.title,
-    note: s.note || undefined,
-    items: [],
-  }));
-  const find = (name: string) => {
-    const key = slugify(name);
-    return result.find((s) => s.id === key || slugify(s.title) === key);
-  };
+  const used = new Set<string>();
+  const byId = new Map<string, MenuSection>();
+  const result: MenuSection[] = sections.map((s) => {
+    // A readable anchor for the page (#mains), made unique if two titles match.
+    let anchor = slugify(s.title) || s.id;
+    if (used.has(anchor)) anchor = `${anchor}-${s.id}`;
+    used.add(anchor);
+    const section: MenuSection = { id: anchor, title: s.title, note: s.note || undefined, items: [] };
+    byId.set(s.id, section);
+    return section;
+  });
+
+  // Dishes whose section is missing or unpublished, listed at the end so none go missing.
+  const other: MenuSection = { id: "more", title: "More", items: [] };
   for (const entry of items) {
     if (!entry.name) continue;
-    const name = entry.section?.trim() || "Menu";
-    let section = find(name);
-    if (!section) {
-      section = { id: slugify(name), title: name, items: [] };
-      result.push(section);
-    }
-    section.items.push(toMenuItem(entry));
+    const ref = typeof entry.section === "object" && entry.section ? entry.section.id : entry.section;
+    (ref ? (byId.get(ref) ?? other) : other).items.push(toMenuItem(entry));
   }
-  return result.filter((s) => s.items.length > 0);
+  return [...result, other].filter((s) => s.items.length > 0);
 }
 
 /**
@@ -131,8 +132,7 @@ export async function getMenu(): Promise<MenuSection[]> {
   try {
     const [items, sections] = await Promise.all([
       cachedCollection<FlairMenuItem>(FLAIR_LISTS.menuItems),
-      // Sections are optional: without them, dishes are grouped by their "section" field.
-      cachedCollection<FlairMenuSection>(FLAIR_LISTS.menuSections).catch(() => []),
+      cachedCollection<FlairMenuSection>(FLAIR_LISTS.menuSections),
     ]);
     return toSections(items, sections);
   } catch (error) {
