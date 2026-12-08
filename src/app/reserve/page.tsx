@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getBookingCalendar } from "@/lib/flair";
 import { ReservationFlow } from "@/components/ReservationFlow";
 import { PhoneIcon } from "@/components/Icons";
 import { TopBar } from "@/components/TopBar";
@@ -9,7 +10,10 @@ export const metadata: Metadata = {
   description: `Book a table at ${restaurant.name}, ${restaurant.address.line1}, ${restaurant.address.locality}, ${restaurant.address.city}.`,
 };
 
-export default function ReservePage() {
+export default async function ReservePage() {
+  // Closed days and full times from Flair (null until Flair is connected).
+  const calendar = await getBookingCalendar();
+
   return (
     <div className="flex h-svh flex-col overflow-hidden bg-cream text-ink">
       <header>
@@ -53,7 +57,7 @@ export default function ReservePage() {
           </dl>
         </aside>
         <div data-lenis-prevent className="no-scrollbar min-h-0 min-w-0 overflow-y-auto overscroll-contain pb-24 md:pb-6 lg:col-span-8">
-          <ReservationFlow />
+          <ReservationFlow calendar={calendar} />
         </div>
       </main>
 

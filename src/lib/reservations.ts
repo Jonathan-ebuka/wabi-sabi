@@ -150,7 +150,8 @@ export function validateReservation(r: ReservationInput, now: Date = new Date())
   if (r.name.trim().length < 2) errors.name = "Enter your name.";
   else if (r.name.length > 80) errors.name = "Name is too long.";
   if (!PHONE_RE.test(r.phone.trim())) errors.phone = "Enter a valid phone number.";
-  if (r.email && (!EMAIL_RE.test(r.email.trim()) || r.email.length > 120)) errors.email = "Enter a valid email or leave it blank.";
+  if (!r.email.trim()) errors.email = "Enter your email address.";
+  else if (!EMAIL_RE.test(r.email.trim()) || r.email.length > 120) errors.email = "Enter a valid email address.";
   if (r.occasion && !(occasions as readonly string[]).includes(r.occasion)) errors.occasion = "Choose an occasion from the list.";
   if (r.notes.length > bookingRules.maxNotesLength) errors.notes = `Keep notes under ${bookingRules.maxNotesLength} characters.`;
 

@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { type FlairCalendar, HONEYPOT_FIELD, isClosedDay, isTimeUnavailable } from "@flair/sdk";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { submitReservation } from "@/app/reserve/actions";
 import { BookingCalendar } from "@/components/BookingCalendar";
+import { flairClient } from "@/lib/flair-client";
 import { restaurant } from "@/lib/restaurant";
 import {
   type FieldErrors,
@@ -33,6 +35,23 @@ const fieldStep: Partial<Record<keyof ReservationInput, Step>> = {
   occasion: 3,
   notes: 3,
 };
+
+/** Shown next to the consent checkbox, and recorded in Flair with the booking. */
+const CONSENT_TEXT = "I agree to Wabi Sabi storing my details so they can respond to this request.";
+
+/**
+ * Times that can be booked on a day: the opening hours, minus anything closed
+ * or already full in Flair (when Flair is connected).
+ */
+function openSlots(calendar: FlairCalendar | null, day: string, guests: number): string[] {
+  const slots = timeSlots(day);
+  if (!calendar) return slots;
+  if (isClosedDay(calendar, day)) return [];
+  return slots.filter((t) => !isTimeUnavailable(calendar, day, t, guests));
+}
+
+/** How the request reached the restaurant, for the confirmation message. */
+type SentVia = "flair" | "email" | "whatsapp";
 
 const emptyDetails = { name: "", phone: "", email: "", occasion: "", notes: "" };
 
@@ -66,7 +85,7 @@ type Progress = {
 };
 
 /** Saved progress, with any date or time that is no longer bookable dropped. */
-function readProgress(): Progress | null {
+function readProgress(calendar: FlairCalendar | null): Progress | null {
   try {
     const raw = sessionStorage.getItem(PROGRESS_KEY);
     if (!raw) return null;
@@ -75,8 +94,12 @@ function readProgress(): Progress | null {
       typeof p.partySize === "number" && p.partySize >= bookingRules.minParty && p.partySize <= bookingRules.maxPartyOnline
         ? p.partySize
         : null;
-    const date = typeof p.date === "string" && bookableDates().includes(p.date) && timeSlots(p.date).length > 0 ? p.date : null;
-    const time = date && typeof p.time === "string" && timeSlots(date).includes(p.time) ? p.time : null;
+    const guests = partySize ?? 1;
+    const date =
+      typeof p.date === "string" && bookableDates().includes(p.date) && openSlots(calendar, p.date, guests).length > 0
+        ? p.date
+        : null;
+    const time = date && typeof p.time === "string" && openSlots(calendar, date, guests).includes(p.time) ? p.time : null;
     const details = { ...emptyDetails };
     for (const key of Object.keys(emptyDetails) as (keyof typeof emptyDetails)[]) {
       if (typeof p.details?.[key] === "string") details[key] = p.details[key];
@@ -90,14 +113,16 @@ function readProgress(): Progress | null {
   }
 }
 
-export function ReservationFlow() {
+export function ReservationFlow({ calendar = null }: { calendar?: FlairCalendar | null }) {
   // Saved progress lives in the browser, so it is read once the page is running
   // there; the flow then remounts with it (identical if nothing was saved).
   const isClient = useIsClient();
-  return <Flow key={isClient ? "browser" : "server"} saved={isClient ? readProgress() : null} />;
+  return (
+    <Flow key={isClient ? "browser" : "server"} saved={isClient ? readProgress(calendar) : null} calendar={calendar} />
+  );
 }
 
-function Flow({ saved }: { saved: Progress | null }) {
+function Flow({ saved, calendar }: { saved: Progress | null; calendar: FlairCalendar | null }) {
   const isClient = useIsClient();
   const [step, setStep] = useState<Step>(saved?.step ?? 0);
   const [partySize, setPartySize] = useState<number | null>(saved?.partySize ?? null);
@@ -108,7 +133,9 @@ function Flow({ saved }: { saved: Progress | null }) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formMessage, setFormMessage] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  const [done, setDone] = useState<{ reservation: ReservationInput; emailSent: boolean } | null>(null);
+  const [consent, setConsent] = useState(false);
+  const [consentError, setConsentError] = useState<string | null>(null);
+  const [done, setDone] = useState<{ reservation: ReservationInput; sentVia: SentVia } | null>(null);
   /** Review step: editing the booking in place, with a copy to restore on cancel. */
   const [editing, setEditing] = useState(false);
   const [beforeEdit, setBeforeEdit] = useState<{
@@ -119,7 +146,12 @@ function Flow({ saved }: { saved: Progress | null }) {
   } | null>(null);
 
   const dates = useMemo(() => (isClient ? bookableDates() : []), [isClient]);
-  const slots = useMemo(() => (isClient && date ? timeSlots(date) : []), [isClient, date]);
+  const guests = partySize ?? 1;
+  const open = (d: string) => openSlots(calendar, d, guests);
+  const slots = useMemo(
+    () => (isClient && date ? openSlots(calendar, date, partySize ?? 1) : []),
+    [isClient, date, calendar, partySize],
+  );
 
 
   // Keep the booking in progress for this tab; forget it once the request is sent.
@@ -159,7 +191,9 @@ function Flow({ saved }: { saved: Progress | null }) {
       if (all[key]) detailErrors[key] = all[key];
     }
     setErrors(detailErrors);
-    if (Object.keys(detailErrors).length === 0) goTo(4);
+    const needsConsent = !consent;
+    setConsentError(needsConsent ? "Please tick the box so we can hold your details for this booking." : null);
+    if (Object.keys(detailErrors).length === 0 && !needsConsent) goTo(4);
   }
 
   function startEditing() {
@@ -198,8 +232,64 @@ function Flow({ saved }: { saved: Progress | null }) {
       return;
     }
 
+    if (!consent) {
+      setConsentError("Please tick the box so we can hold your details for this booking.");
+      goTo(3);
+      return;
+    }
+
     setPending(true);
     setFormMessage(null);
+
+    // Connected to Flair: the booking goes to the Flair dashboard.
+    if (flairClient) {
+      const result = await flairClient.submitForm(
+        "reservation",
+        {
+          name: reservation.name.trim(),
+          email: reservation.email.trim(),
+          phone: reservation.phone.trim(),
+          date: reservation.date,
+          time: reservation.time,
+          guests: reservation.partySize,
+          occasion: reservation.occasion,
+          notes: reservation.notes.trim(),
+          reference: reservation.reference,
+          [HONEYPOT_FIELD]: honeypot,
+        },
+        { consent: { given: consent, text: CONSENT_TEXT } },
+      );
+      setPending(false);
+      if (result.ok) {
+        // The restaurant asks for a deposit on this booking: pay it on Flair's page.
+        if (result.payment) {
+          sessionStorage.removeItem(PROGRESS_KEY);
+          window.location.href = result.payment.url;
+          return;
+        }
+        setDone({ reservation, sentVia: "flair" });
+        window.scrollTo({ top: 0 });
+        return;
+      }
+      const fieldErrors: FieldErrors = {};
+      for (const [field, message] of Object.entries(result.fieldErrors)) {
+        const key = (field === "guests" ? "partySize" : field) as keyof ReservationInput;
+        if (key in fieldStep) fieldErrors[key] = message;
+      }
+      setErrors(fieldErrors);
+      setFormMessage(
+        result.retryAfter ? `Too many tries. Please wait ${result.retryAfter} seconds and try again.` : result.error,
+      );
+      // A time that has just filled up: send the guest back to choose another.
+      const first = Object.keys(fieldErrors)[0] as keyof ReservationInput | undefined;
+      if (first) {
+        if (first === "time") setTime(null);
+        goTo(fieldStep[first] ?? 0);
+      }
+      return;
+    }
+
+    // Not connected to Flair yet: email the team and open WhatsApp, as before.
     // Start the email request, then open WhatsApp in the same click so the
     // browser doesn't block the new window.
     const request = submitReservation({ ...reservation, company: honeypot });
@@ -208,7 +298,7 @@ function Flow({ saved }: { saved: Progress | null }) {
     try {
       const result = await request;
       if (result.ok) {
-        setDone({ reservation, emailSent: result.emailSent });
+        setDone({ reservation, sentVia: result.emailSent ? "email" : "whatsapp" });
         window.scrollTo({ top: 0 });
       } else {
         setErrors(result.errors);
@@ -216,7 +306,7 @@ function Flow({ saved }: { saved: Progress | null }) {
       }
     } catch {
       // WhatsApp has already opened, so the guest can still complete the request there.
-      setDone({ reservation, emailSent: false });
+      setDone({ reservation, sentVia: "whatsapp" });
     } finally {
       setPending(false);
     }
@@ -266,7 +356,7 @@ function Flow({ saved }: { saved: Progress | null }) {
                 <div className="mt-3 hidden grid-cols-7 gap-3 sm:grid">
                   {dates.slice(0, 7).map((d, i) => {
                     const { weekday, day, month } = formatDateParts(d);
-                    const available = timeSlots(d).length > 0;
+                    const available = open(d).length > 0;
                     return (
                       <ChoiceButton
                         key={d}
@@ -290,7 +380,7 @@ function Flow({ saved }: { saved: Progress | null }) {
                 <div className="sm:mt-3">
                   <BookingCalendar
                     dates={dates}
-                    isAvailable={(d) => timeSlots(d).length > 0}
+                    isAvailable={(d) => open(d).length > 0}
                     selected={date}
                     onSelect={chooseDate}
                   />
@@ -364,11 +454,12 @@ function Flow({ saved }: { saved: Progress | null }) {
                   className={inputClass(errors.phone)}
                 />
               </Field>
-              <Field label="Email (optional)" error={errors.email}>
+              <Field label="Email" error={errors.email}>
                 <input
                   name="email"
                   type="email"
                   autoComplete="email"
+                  required
                   value={details.email}
                   onChange={(e) => setDetails({ ...details, email: e.target.value })}
                   className={inputClass(errors.email)}
@@ -414,6 +505,26 @@ function Flow({ saved }: { saved: Progress | null }) {
                   />
                 </label>
               </div>
+              <div className="md:col-span-2">
+                <label className="flex items-start gap-3 text-sm leading-relaxed text-ink/75">
+                  <input
+                    type="checkbox"
+                    name="consent"
+                    checked={consent}
+                    onChange={(e) => {
+                      setConsent(e.target.checked);
+                      if (e.target.checked) setConsentError(null);
+                    }}
+                    className="mt-0.5 size-4 shrink-0 accent-ember"
+                  />
+                  {CONSENT_TEXT}
+                </label>
+                {consentError && (
+                  <p role="alert" className="mt-2 text-sm text-ember">
+                    {consentError}
+                  </p>
+                )}
+              </div>
               <div className="flex justify-center md:col-span-2">
                 <PrimaryButton type="submit">Review booking</PrimaryButton>
               </div>
@@ -447,12 +558,12 @@ function Flow({ saved }: { saved: Progress | null }) {
                       const d = e.target.value;
                       setDate(d);
                       // Keep the time if the new day still offers it.
-                      if (time && !timeSlots(d).includes(time)) setTime(null);
+                      if (time && !open(d).includes(time)) setTime(null);
                     }}
                     className={editClass(errors.date)}
                   >
                     {dates
-                      .filter((d) => timeSlots(d).length > 0)
+                      .filter((d) => open(d).length > 0)
                       .map((d) => (
                         <option key={d} value={d}>
                           {formatDateLong(d)}
@@ -606,7 +717,7 @@ function Flow({ saved }: { saved: Progress | null }) {
   );
 }
 
-function Confirmation({ reservation, emailSent }: { reservation: ReservationInput; emailSent: boolean }) {
+function Confirmation({ reservation, sentVia }: { reservation: ReservationInput; sentVia: SentVia }) {
   return (
     <div className="py-6 md:py-10" role="status">
       <p className="eyebrow text-ember">Reference {reservation.reference}</p>
@@ -614,9 +725,11 @@ function Confirmation({ reservation, emailSent }: { reservation: ReservationInpu
         Request sent.
       </h2>
       <p className="mt-6 max-w-xl leading-relaxed text-ink/75">
-        {emailSent
-          ? "Our reservations team has your request. Make sure you tapped Send in WhatsApp too; we’ll confirm your table there or by phone shortly."
-          : "To finish, tap Send in WhatsApp; that’s how your request reaches us. We’ll confirm your table there or by phone shortly."}
+        {sentVia === "flair"
+          ? "Our reservations team has your request. We’ll confirm your table by phone or WhatsApp shortly."
+          : sentVia === "email"
+            ? "Our reservations team has your request. Make sure you tapped Send in WhatsApp too; we’ll confirm your table there or by phone shortly."
+            : "To finish, tap Send in WhatsApp; that’s how your request reaches us. We’ll confirm your table there or by phone shortly."}
       </p>
 
       <div className="mt-10 max-w-xl border-y border-ink/15 py-6">
@@ -636,7 +749,7 @@ function Confirmation({ reservation, emailSent }: { reservation: ReservationInpu
           rel="noopener noreferrer"
           className="rounded-full bg-ember px-7 py-3.5 text-sm font-medium uppercase tracking-[0.12em] text-cream transition-opacity hover:opacity-85"
         >
-          {emailSent ? "Open WhatsApp again" : "Send on WhatsApp"}
+          {sentVia === "flair" ? "Message us on WhatsApp" : sentVia === "email" ? "Open WhatsApp again" : "Send on WhatsApp"}
         </a>
         <Link
           href="/"

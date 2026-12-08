@@ -60,12 +60,17 @@ export const dietaryLabels: Record<DietaryTag, string> = {
 
 export type MenuItem = {
   name: string;
+  /** URL-friendly id, used for analytics ("menu:<slug>"). Made from the name if not set. */
+  slug?: string;
   description: string;
   /** Price in naira. */
   price: number;
   tags?: DietaryTag[];
   /** A cut-out photo of the dish (transparent background), shown beside it. */
   photo?: string;
+  photoAlt?: string;
+  /** The usual price, crossed out, while the dish is on sale in Flair. */
+  wasPrice?: number;
 };
 
 export type MenuSection = {
@@ -151,4 +156,15 @@ export function filterTags(tags: DietaryTag[] = []): string {
   const all = new Set<string>(tags);
   if (all.has("VG")) all.add("V");
   return [...all].join(" ");
+}
+
+/** "Tonkotsu ramen" → "tonkotsu-ramen". */
+export function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }

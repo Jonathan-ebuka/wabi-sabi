@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Shippori_Mincho, Unbounded } from "next/font/google";
+import Script from "next/script";
 import { BottomNav } from "@/components/BottomNav";
 import { Motion } from "@/components/Motion";
 import { Preloader } from "@/components/Preloader";
@@ -62,6 +63,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <BottomNav />
         <Motion />
         <Preloader />
+        {/* Flair visit tracking (only once the public key is set) */}
+        {process.env.NEXT_PUBLIC_FLAIR_KEY && process.env.NEXT_PUBLIC_FLAIR_URL && (
+          <Script
+            src={`${process.env.NEXT_PUBLIC_FLAIR_URL}/t.js`}
+            data-site={process.env.NEXT_PUBLIC_FLAIR_KEY}
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   );

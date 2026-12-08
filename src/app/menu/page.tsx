@@ -6,7 +6,8 @@ import { DietaryFilters, MenuFilterRoot } from "@/components/MenuFilter";
 import { MenuSectionNav } from "@/components/MenuSectionNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TopBar } from "@/components/TopBar";
-import { type DietaryTag, type MenuItem, dietaryLabels, filterTags, formatPrice, menuSections } from "@/lib/menu";
+import { FLAIR_ITEM_PREFIX, getMenu } from "@/lib/flair";
+import { type DietaryTag, type MenuItem, dietaryLabels, filterTags, formatPrice, slugify } from "@/lib/menu";
 import { restaurant } from "@/lib/restaurant";
 
 export const metadata: Metadata = {
@@ -34,9 +35,11 @@ function DishPhoto({ item }: { item: MenuItem }) {
       {item.photo ? (
         <Image
           src={item.photo}
-          alt={item.name}
+          alt={item.photoAlt ?? item.name}
           fill
           sizes="96px"
+          // Photos from Flair are already resized there.
+          unoptimized={item.photo.startsWith("http")}
           className="object-contain drop-shadow-[0_8px_10px_rgb(18_8_9/0.22)]"
         />
       ) : (
@@ -46,7 +49,10 @@ function DishPhoto({ item }: { item: MenuItem }) {
   );
 }
 
-export default function MenuPage() {
+export default async function MenuPage() {
+  // From Flair once it is connected; the sample menu until then.
+  const menuSections = await getMenu();
+
   return (
     <>
       <header className="overflow-hidden bg-ink text-coral">
@@ -75,6 +81,16 @@ export default function MenuPage() {
           </div>
 
           <div className="space-y-20 md:space-y-28">
+            {/* Nothing published in Flair yet (or it can't be reached) */}
+            {menuSections.length === 0 && (
+              <p className="py-16 text-center text-ink/60">
+                Our menu is being updated. Please check back shortly, or call us on{" "}
+                <a href={`tel:${restaurant.phone.tel}`} className="text-ember underline underline-offset-4">
+                  {restaurant.phone.display}
+                </a>
+                .
+              </p>
+            )}
             {menuSections.map((section) => (
               <section
                 key={section.id}
@@ -101,6 +117,7 @@ export default function MenuPage() {
                       key={item.name}
                       data-dish
                       data-tags={filterTags(item.tags)}
+                      data-flair-item={`${FLAIR_ITEM_PREFIX}:${item.slug ?? slugify(item.name)}`}
                       className="flex items-center gap-4 border-b border-ink/10 py-5 md:gap-8 md:py-6"
                     >
                       <DishPhoto item={item} />
@@ -111,6 +128,9 @@ export default function MenuPage() {
                           </h3>
                           <span aria-hidden="true" className="mb-1 flex-1 border-b border-dotted border-ink/25" />
                           <p className="font-display text-base font-black tabular-nums md:text-lg">
+                            {item.wasPrice && (
+                              <s className="mr-2 text-sm font-medium text-ink/40 md:text-base">{formatPrice(item.wasPrice)}</s>
+                            )}
                             {formatPrice(item.price)}
                           </p>
                         </div>
