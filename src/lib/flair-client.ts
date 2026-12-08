@@ -6,7 +6,7 @@
  */
 import { createFlairClient } from "@flair/sdk";
 
-const publicKey = process.env.NEXT_PUBLIC_FLAIR_KEY;
-const baseUrl = process.env.NEXT_PUBLIC_FLAIR_URL;
+const publicKey = process.env.NEXT_PUBLIC_FLAIR_KEY?.trim();
+const baseUrl = process.env.NEXT_PUBLIC_FLAIR_URL?.trim();
 
 export const flairClient = publicKey && baseUrl ? createFlairClient({ publicKey, baseUrl }) : null;

@@ -26,6 +26,10 @@ const shippori = Shippori_Mincho({
   preload: false,
 });
 
+// Flair visit tracking settings (trimmed, in case of a stray space in Vercel).
+const flairPublicKey = process.env.NEXT_PUBLIC_FLAIR_KEY?.trim();
+const flairPublicUrl = process.env.NEXT_PUBLIC_FLAIR_URL?.trim();
+
 const description = `${restaurant.tagline} ${restaurant.address.line1}, ${restaurant.address.locality}, ${restaurant.address.city}.`;
 
 export const metadata: Metadata = {
@@ -64,10 +68,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Motion />
         <Preloader />
         {/* Flair visit tracking (only once the public key is set) */}
-        {process.env.NEXT_PUBLIC_FLAIR_KEY && process.env.NEXT_PUBLIC_FLAIR_URL && (
+        {flairPublicKey && flairPublicUrl && (
           <Script
-            src={`${process.env.NEXT_PUBLIC_FLAIR_URL}/t.js`}
-            data-site={process.env.NEXT_PUBLIC_FLAIR_KEY}
+            src={`${flairPublicUrl}/t.js`}
+            data-site={flairPublicKey}
             strategy="afterInteractive"
           />
         )}

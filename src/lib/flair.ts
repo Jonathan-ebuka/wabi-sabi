@@ -44,10 +44,14 @@ export type FlairMenuSection = {
   note?: string;
 };
 
-export const flairEnabled = Boolean(process.env.FLAIR_SECRET_KEY && process.env.FLAIR_URL);
+// Trimmed, so a stray space pasted into Vercel can't break the connection.
+const secretKey = process.env.FLAIR_SECRET_KEY?.trim() ?? "";
+const baseUrl = process.env.FLAIR_URL?.trim() ?? "";
+
+export const flairEnabled = Boolean(secretKey && baseUrl);
 
 function client() {
-  return createFlair({ secretKey: process.env.FLAIR_SECRET_KEY!, baseUrl: process.env.FLAIR_URL! });
+  return createFlair({ secretKey, baseUrl });
 }
 
 // Cached until Flair's webhook clears the matching tag.
