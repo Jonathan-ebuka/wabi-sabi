@@ -138,10 +138,12 @@ export async function getMenu(): Promise<MenuSection[]> {
       cachedCollection<FlairMenuItem>(FLAIR_LISTS.menuItems),
       cachedCollection<FlairMenuSection>(FLAIR_LISTS.menuSections),
     ]);
-    return toSections(items, sections);
+    const menu = toSections(items, sections);
+    // Until dishes are added in Flair, keep showing our own menu.
+    return menu.length > 0 ? menu : sampleMenu;
   } catch (error) {
     console.error("[flair] Could not load the menu:", error);
-    return [];
+    return sampleMenu;
   }
 }
 
